@@ -60,7 +60,7 @@ export const Kern: FC = () => {
 
   useEffect(() => {
     const previousTitle = document.title;
-    const description = 'Kern: a platform for job seekers in Belgium, now in a test version. The first design brief, with logo, colours and every colour combination.';
+    const description = 'Kern: the very beginning of a platform for job seekers in Belgium. The coach is being tested; design version 1 with logo, colours and colour combinations.';
     const tags = [
       ['meta[name="description"]', description],
       ['meta[property="og:title"]', 'Kern | Thành Lambeets'],
@@ -93,35 +93,33 @@ export const Kern: FC = () => {
         <article className="ed-col">
           <h2>Kern, a platform for job seekers</h2>
           <p>
-            Kern is a platform I am building for job seekers in Belgium, from your
-            last exam to your first contract and beyond. Most people figure out
-            applying on their own, spread over job sites, CV tools, agencies and rules.
-            Kern brings that together around one profile that starts with who you are.
+            Kern starts from one thought: you can only show an employer who you are
+            once you know it yourself. Many people write what they think a company
+            wants to hear, and so they all end up sounding the same. I want to make
+            a place that helps you find your own story first, and that stays with you
+            from your last exam to your first job and after.
           </p>
           <section aria-label="Role">
             <h3>Role &amp; tools</h3>
             <p>
-              Idea, concept, design brief and project lead. I plan the work in sprints
-              in Jira and keep my decisions in Confluence. The test version is built
-              with Claude Code and runs on Vercel.
+              Idea, design and project lead. Planned in Jira and Confluence, built
+              with Claude Code.
             </p>
           </section>
         </article>
 
-        <section className="ed-col" aria-label="Test version">
-          <h3>Test version</h3>
+        <section className="ed-col" aria-label="Where it stands">
+          <h3>Where it stands</h3>
           <p>
-            Kern is in a test version. The first part is online: an application coach
-            that asks questions before it writes anything, so your letter sounds like
-            you. It is closed with an access code while I look for five testers who
-            tell me honestly what does not work.
+            This is the very beginning. Right now I am testing the coach myself,
+            one conversation at a time, to see where it helps and where it falls
+            short. Soon it opens to the first public testers and to people I know.
           </p>
           <section aria-label="Design version 1">
             <h3>Design version 1</h3>
             <p>
-              This is the first version of the design, and I am not there yet. The
-              brief sets out the logo, colours, type, icons, interface and tone of
-              voice. After the tests I expect to change parts of it.
+              The design is a first version too, and I am not there yet. It will
+              change once other people start using Kern.
             </p>
           </section>
         </section>
@@ -135,8 +133,7 @@ export const Kern: FC = () => {
             </div>
           </div>
           <p>
-            The K has a straight stem and an open arrow. The coral dot in the opening
-            is the core, the point where everything comes together.
+            The coral dot in the K is the core: the point where you start.
           </p>
         </section>
 

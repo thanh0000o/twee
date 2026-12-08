@@ -22,7 +22,7 @@ export const works: Work[] = [
     year: '2026',
     kind: 'Web',
     preview: 'kern/brief/page-01-small.webp',
-    context: "Own project, test version",
+    context: "Own project, the very beginning",
   },
   {
     title: 'My Job-Search Agent — AI Agents',
