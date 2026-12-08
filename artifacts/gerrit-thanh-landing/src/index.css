@@ -2155,6 +2155,14 @@
   animation: viz-lightbox-in .16s ease-out both;
 }
 
+/* Videos: no blur behind the viewer. Blurring the page under a playing video costs so much
+   that the video drops most of its frames, so a denser white takes the blur's place. */
+.viz-lightbox.is-video {
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .viz-lightbox-stage {
   position: relative;
   display: grid;

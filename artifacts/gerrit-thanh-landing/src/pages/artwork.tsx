@@ -333,6 +333,25 @@ export const Artwork: FC = () => {
   useFitLastSection(galleryRef);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
+  // Gallery videos only play while they are on screen, and all pause while the viewer is open.
+  // Otherwise up to 13 videos keep decoding behind the blurred viewer and the opened video stutters.
+  useEffect(() => {
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('.viz-video'));
+    if (activeIndex !== null) {
+      videos.forEach((video) => video.pause());
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        const video = target as HTMLVideoElement;
+        if (isIntersecting) void video.play().catch(() => undefined);
+        else video.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    videos.forEach((video) => observer.observe(video));
+    return () => observer.disconnect();
+  }, [activeIndex]);
+
   useEffect(() => {
     const previousTitle = document.title;
     document.title = 'artwork — thanh lambeets';
@@ -426,7 +445,7 @@ export const Artwork: FC = () => {
 
       {activeIndex !== null && (
         <div
-          className="viz-lightbox"
+          className={`viz-lightbox ${VIDEO_ARTWORK.has(allArtwork[activeIndex]) ? 'is-video' : ''}`}
           role="dialog"
           aria-modal="true"
           aria-label={`Artwork ${activeIndex + 1} of ${allArtwork.length}`}
