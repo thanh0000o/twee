@@ -69,7 +69,7 @@ main.ed.ed-kern .kern-overview {
   max-width: var(--ed-w);
   margin: calc(var(--ed-fs) * 1.4) auto 0;
 }
-main.ed.ed-kern .kern-overview .ed-stage { aspect-ratio: 1191 / 842; }
+main.ed.ed-kern .kern-overview .ed-stage { aspect-ratio: 4819 / 2775; background: #F3F3F0; }
 
 main.ed.ed-kern .kern-brief {
   width: calc(100% - 12px);
