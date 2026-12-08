@@ -102,8 +102,9 @@ export const Kern: FC = () => {
           <section aria-label="Role">
             <h3>Role &amp; tools</h3>
             <p>
-              Idea, design and project lead. Planned in Jira and Confluence, built
-              with Claude Code.
+              Idea, design and project lead. The logo and design were made in Adobe
+              Illustrator, part of the Adobe Creative Suite. Planned in Jira and
+              Confluence, built with Claude Code.
             </p>
           </section>
         </article>
