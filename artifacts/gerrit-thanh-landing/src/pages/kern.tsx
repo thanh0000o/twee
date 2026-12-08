@@ -181,6 +181,24 @@ export const Kern: FC = () => {
       </section>
 
       <div className="ed-cols kern-heading">
+        <section className="ed-col" aria-label="About the design brief">
+          <h3>Design brief, version 1.0</h3>
+          <p>
+            December 2026, eleven pages, in Dutch.{' '}
+            <a className="ed-resume-link" href={workAssetUrl('kern/kern-design-brief.pdf')} target="_blank" rel="noreferrer">
+              Open the full brief as a PDF
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+      <section className="ed-gallery kern-brief" aria-label="Kern design brief pages">
+        {briefPages.map((p, i) => (
+          <EditorialFigure key={p.file} file={p.file} previewFile={p.previewFile} alt={p.alt} caption={p.caption} eager={i < 2} />
+        ))}
+      </section>
+
+      <div className="ed-cols kern-heading">
         <section className="ed-col" aria-label="About all logo colours">
           <h3>All colours I tried</h3>
           <p>
@@ -202,24 +220,6 @@ export const Kern: FC = () => {
             </WorkImagePreview>
           </div>
         </figure>
-      </section>
-
-      <div className="ed-cols kern-heading">
-        <section className="ed-col" aria-label="About the design brief">
-          <h3>Design brief, version 1.0</h3>
-          <p>
-            December 2026, eleven pages, in Dutch.{' '}
-            <a className="ed-resume-link" href={workAssetUrl('kern/kern-design-brief.pdf')} target="_blank" rel="noreferrer">
-              Open the full brief as a PDF
-            </a>
-            .
-          </p>
-        </section>
-      </div>
-      <section className="ed-gallery kern-brief" aria-label="Kern design brief pages">
-        {briefPages.map((p, i) => (
-          <EditorialFigure key={p.file} file={p.file} previewFile={p.previewFile} alt={p.alt} caption={p.caption} eager={i < 2} />
-        ))}
       </section>
     </main>
   );
