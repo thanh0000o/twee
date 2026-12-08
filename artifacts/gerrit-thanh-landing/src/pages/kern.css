@@ -1,0 +1,79 @@
+/* Kern work page. Builds on editorial.css; the brand colours appear only inside the tiles. */
+main.ed.ed-kern .ed-top h1,
+main.ed.ed-kern > .ed-cols > .ed-col > h2 {
+  text-transform: uppercase;
+}
+main.ed.ed-kern .ed-col > p + p,
+main.ed.ed-kern .ed-logo + p { margin-top: 0; }
+main.ed.ed-kern .ed-logo { margin-bottom: 1em; }
+main.ed.ed-kern .kern-use { display: block; color: var(--ed-mute); }
+main.ed.ed-kern .kern-ratio { margin-top: 1em; }
+main.ed.ed-kern .kern-heading { margin-top: calc(var(--ed-fs) * 2.4); }
+main.ed.ed-kern .kern-heading .ed-col { grid-column: span 2; margin-bottom: 0; }
+
+main.ed.ed-kern .kern-combos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
+  width: calc(100% - 12px);
+  max-width: var(--ed-w);
+  margin: calc(var(--ed-fs) * 1.4) auto 0;
+}
+main.ed.ed-kern .kern-combo { margin: 0; min-width: 0; }
+main.ed.ed-kern .kern-tile {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 1px solid #1a1a1a;
+}
+main.ed.ed-kern .kern-tile::before {
+  content: "";
+  position: absolute;
+  inset: 7px -7px -7px 7px;
+  background: rgba(0, 0, 0, .82);
+  filter: blur(5px);
+  opacity: .72;
+  z-index: -1;
+  pointer-events: none;
+}
+main.ed.ed-kern .kern-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  z-index: 0;
+}
+main.ed.ed-kern .kern-tile img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 72%;
+  height: auto;
+}
+main.ed.ed-kern .kern-tile--mark img { width: auto; height: 50%; }
+main.ed.ed-kern .kern-combo figcaption {
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  margin-top: calc(14 * var(--ui-px));
+  min-height: 2.64em;
+  font-size: var(--ed-fs);
+  color: var(--ed-ink);
+}
+main.ed.ed-kern .kern-num { color: var(--ed-mute); }
+
+main.ed.ed-kern .kern-brief {
+  width: calc(100% - 12px);
+  margin: calc(var(--ed-fs) * 1.4) auto 0;
+}
+main.ed.ed-kern .kern-brief .ed-stage { aspect-ratio: 842 / 596; }
+
+@media (max-width: 1000px) {
+  main.ed.ed-kern .kern-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  main.ed.ed-kern .kern-heading .ed-col { grid-column: auto; }
+  main.ed.ed-kern .kern-combos { gap: 22px 12px; }
+}

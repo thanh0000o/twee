@@ -22,6 +22,7 @@ import { DesktopPortfolio } from '@/pages/desktop-portfolio';
 import { FirstPortfolio } from '@/pages/first-portfolio';
 import { MusicAgent } from '@/pages/music-agent';
 import { VacatureAgent } from '@/pages/vacature-agent';
+import { Kern } from '@/pages/kern';
 import {
   Route,
   Switch,
@@ -48,6 +49,7 @@ function Router() {
         <Route path="/works/allergen-menu-checker" component={AllergenMenuChecker} />
         <Route path="/works/desktop-portfolio" component={DesktopPortfolio} />
         <Route path="/works/first-portfolio" component={FirstPortfolio} />
+        <Route path="/works/kern" component={Kern} />
         <Route path="/works/vacature-agent" component={VacatureAgent} />
         <Route path="/works/music-agent" component={MusicAgent} />
         <Route path="/works" component={Works} />

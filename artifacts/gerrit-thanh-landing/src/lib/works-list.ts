@@ -15,6 +15,16 @@ export type Work = {
 // Each work's carousel dot matches its cover accent; every work uses a unique colour.
 export const works: Work[] = [
   {
+    title: 'Kern — Platform for Job Seekers',
+    accent: '#F4705F',
+    cover: { file: 'kern-cover.svg', alt: 'White Kern cover with a black title and a small glossy coral sphere' },
+    href: '/works/kern',
+    year: '2026',
+    kind: 'Web',
+    preview: 'kern/brief/page-01-small.webp',
+    context: "Own project, test version",
+  },
+  {
     title: 'My Job-Search Agent — AI Agents',
     accent: '#176ec0',
     cover: { file: 'vacature-agent-cover.svg', alt: 'White My Job-Search Agent cover with a black title and a small glossy blue sphere' },
