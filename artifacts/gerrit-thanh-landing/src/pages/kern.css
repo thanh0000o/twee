@@ -64,6 +64,13 @@ main.ed.ed-kern .kern-combo figcaption {
 }
 main.ed.ed-kern .kern-num { color: var(--ed-mute); }
 
+main.ed.ed-kern .kern-overview {
+  width: calc(100% - 12px);
+  max-width: var(--ed-w);
+  margin: calc(var(--ed-fs) * 1.4) auto 0;
+}
+main.ed.ed-kern .kern-overview .ed-stage { aspect-ratio: 1191 / 842; }
+
 main.ed.ed-kern .kern-brief {
   width: calc(100% - 12px);
   margin: calc(var(--ed-fs) * 1.4) auto 0;

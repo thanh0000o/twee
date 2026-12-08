@@ -181,6 +181,30 @@ export const Kern: FC = () => {
       </section>
 
       <div className="ed-cols kern-heading">
+        <section className="ed-col" aria-label="About all logo colours">
+          <h3>All colours I tried</h3>
+          <p>
+            Before choosing green and coral, I tried 32 combinations. Each one shows
+            the logo on white and the symbol on the dark colour and on the accent.
+            Number 1 is the current choice.{' '}
+            <a className="ed-resume-link" href={workAssetUrl('kern/kern-logo-kleuren.pdf')} target="_blank" rel="noreferrer">
+              Open the overview as a PDF
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+      <section className="kern-overview" aria-label="Overview of 32 logo colour combinations">
+        <figure className="ed-fig kern-overview-fig">
+          <div className="ed-stage">
+            <WorkImagePreview src={workAssetUrl('kern/logo-kleuren.webp')} alt="Overview of 32 colour combinations for the Kern logo, each with the logo on white, two app icons and two colour codes; number 1, deep green and coral, is marked as the choice" label="Open the overview of all logo colours at full size">
+              <img src={workAssetUrl('kern/logo-kleuren-small.webp')} alt="Overview of 32 colour combinations for the Kern logo, each with the logo on white, two app icons and two colour codes; number 1, deep green and coral, is marked as the choice" loading="lazy" decoding="async" />
+            </WorkImagePreview>
+          </div>
+        </figure>
+      </section>
+
+      <div className="ed-cols kern-heading">
         <section className="ed-col" aria-label="About the design brief">
           <h3>Design brief, version 1.0</h3>
           <p>
