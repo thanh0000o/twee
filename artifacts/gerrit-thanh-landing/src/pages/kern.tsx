@@ -115,6 +115,11 @@ export const Kern: FC = () => {
             one conversation at a time, to see where it helps and where it falls
             short. Soon it opens to the first public testers and to people I know.
           </p>
+          <p>
+            I still have a lot of work ahead. What you see on this page is what
+            already exists: a coach in testing, a logo, a colour system and a first
+            design brief.
+          </p>
           <section aria-label="Design version 1">
             <h3>Design version 1</h3>
             <p>
