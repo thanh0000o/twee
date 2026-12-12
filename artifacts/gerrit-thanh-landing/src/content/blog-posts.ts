@@ -50,6 +50,50 @@ const SRC = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'who-pointed-first',
+    title: 'who pointed first',
+    category: 'opinion',
+    topic: 'politics & economy',
+    dateTime: '2026-12-12T16:10:00+01:00',
+    dateLabel: '12 December 2026, 16:10 CET',
+    author: 'Thành Lambeets',
+    wide: true,
+    body: [
+      ["Today Prime Minister De Wever offered the resignation of his government, and the king accepted it (", ext("De Standaard", "https://www.standaard.be/politiek/nu-koning-het-ontslag-van-de-wever-heeft-aanvaard-dit-zijn-de-scenarios/164775162.html"), "). Less than an hour later, the internet already knew who was to blame. Under almost every post I read the same thing: it's Conner's fault, Vooruit wrecked everything. On the other side I read that De Wever or MR messed it up. At first I had to laugh, though really it's more of a shame."],
+      ["The negotiations went on for months behind closed doors. Almost none of us know what was actually said at that table. Still, everyone is sure."],
+      ["I understand why a lot of people look at Vooruit. In November it was the only party to say no to De Wever's proposal, and if you block, you get questions. But a government here has five parties, and a deal needs five yeses. According to the reporting, MR didn't want an extra contribution from large fortunes, cd&v held on to the planned cut in labour costs, and Vooruit didn't want the index touched (", ext("De Morgen", "https://www.demorgen.be/politiek/ze-hebben-niet-eens-willen-luisteren-waarom-vooruit-blijft-dwarsliggen-rond-de-begroting~b93616bac/"), ", ", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/11/17/begroting-tijdlijn-de-wever-koning-bouchez-vooruit/"), "). Every party had its red lines. Vooruit is the only left-wing party in a government that leans mostly right, so it doesn't surprise me that it fights hard for its social positions. The others did the same for theirs."],
+      ["One boogeyman is just easier. Then you don't have to look at what your own party did or didn't put on the table. I catch myself doing it too, quickly blaming someone when something goes wrong. It feels clear, and it takes less work than the whole story."],
+      ["What I mostly miss is the question of what actually went wrong. Which billions was it about, and who would have ended up paying them? That's a harder question than \"who's to blame\", but it says a lot more."],
+      ["I have respect for anyone who comes with smart proposals and real compromises, whatever their party. Those are exactly the people you hear least right now."],
+      ["Maybe we can all wait a moment before we type something. Whoever points the finger only sees a piece of the story. Read first, and ask yourself what you don't know. After that you can still write."],
+      ["If you read it differently, leave a note in the ", guestbook("guestbook"), "."],
+    ],
+    sources: [
+      { text: "De Standaard, the king accepts De Wever's resignation: the scenarios", href: "https://www.standaard.be/politiek/nu-koning-het-ontslag-van-de-wever-heeft-aanvaard-dit-zijn-de-scenarios/164775162.html" },
+      { text: "De Standaard, De Wever's last offer got no yes either", href: "https://www.standaard.be/politiek/ook-het-laatste-aanbod-van-de-wever-kreeg-geen-ja-en-dus-hield-de-premier-het-sneller-dan-verwacht-voor-bekeken/166044529.html" },
+      { text: "De Morgen, why Vooruit keeps blocking the budget", href: "https://www.demorgen.be/politiek/ze-hebben-niet-eens-willen-luisteren-waarom-vooruit-blijft-dwarsliggen-rond-de-begroting~b93616bac/" },
+      { text: "VRT NWS, the turning points of the budget talks", href: "https://www.vrt.be/vrtnws/nl/2026/11/17/begroting-tijdlijn-de-wever-koning-bouchez-vooruit/" },
+    ],
+    nl: {
+      body: [
+        ["Vandaag bood premier De Wever het ontslag van zijn regering aan, en de koning aanvaardde het (", ext("De Standaard", "https://www.standaard.be/politiek/nu-koning-het-ontslag-van-de-wever-heeft-aanvaard-dit-zijn-de-scenarios/164775162.html"), "). Nog geen uur later wist het internet al wie de schuldige was. Onder bijna elk bericht lees ik hetzelfde: het is de fout van Conner, Vooruit heeft alles kapotgemaakt. Aan de andere kant lees ik dat De Wever of MR het verknoeid heeft. Ik moest er eerst om lachen, al is het eigenlijk eerder jammer."],
+        ["De onderhandelingen liepen maandenlang achter gesloten deuren. Wat er precies aan tafel gezegd werd, weet bijna niemand van ons. Toch is iedereen er zeker van."],
+        ["Ik begrijp waarom veel mensen naar Vooruit kijken. In november zei de partij als enige nee tegen het voorstel van De Wever, en wie blokkeert, krijgt vragen. Maar een regering bestaat hier uit vijf partijen, en een akkoord vraagt vijf keer ja. Volgens de berichtgeving wilde MR geen extra bijdrage van de grote vermogens, hield cd&v vast aan de verlaging van de loonlasten, en wilde Vooruit niet dat de index geraakt werd (", ext("De Morgen", "https://www.demorgen.be/politiek/ze-hebben-niet-eens-willen-luisteren-waarom-vooruit-blijft-dwarsliggen-rond-de-begroting~b93616bac/"), ", ", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/11/17/begroting-tijdlijn-de-wever-koning-bouchez-vooruit/"), "). Elke partij had haar rode lijnen. Vooruit is de enige linkse partij in een regering die vooral rechts is, dus dat ze hard vecht voor haar sociale standpunten, verbaast me niet. De anderen deden hetzelfde voor de hunne."],
+        ["Eén boeman is gewoon handiger. Dan hoef je niet te kijken naar wat je eigen partij wel of niet op tafel legde. Ik betrap mezelf er ook op dat ik snel iemand de schuld geef als iets misloopt. Het voelt duidelijk, en het vraagt minder werk dan het hele verhaal."],
+        ["Wat ik vooral mis, is de vraag wat er inhoudelijk misging. Over welke miljarden ging het, en wie moest ze uiteindelijk betalen? Dat is een moeilijkere vraag dan \"wie is de schuldige\", maar ze zegt veel meer."],
+        ["Ik heb respect voor iedereen die met slimme voorstellen en echte compromissen komt, van welke partij ook. Net die mensen hoor je nu het minst."],
+        ["Misschien kunnen we allemaal even wachten voor we iets typen. Wie met de vinger wijst, ziet maar een stukje van het verhaal. Lees eerst, en vraag je af wat je niet weet. Daarna kun je nog altijd schrijven."],
+        ["Lees je het anders, laat dan iets achter in het ", guestbook("gastenboek"), "."],
+      ],
+      sources: [
+        { text: "De Standaard, koning aanvaardt ontslag De Wever: de scenario's", href: "https://www.standaard.be/politiek/nu-koning-het-ontslag-van-de-wever-heeft-aanvaard-dit-zijn-de-scenarios/164775162.html" },
+        { text: "De Standaard, ook het laatste aanbod van De Wever kreeg geen ja", href: "https://www.standaard.be/politiek/ook-het-laatste-aanbod-van-de-wever-kreeg-geen-ja-en-dus-hield-de-premier-het-sneller-dan-verwacht-voor-bekeken/166044529.html" },
+        { text: "De Morgen, waarom Vooruit blijft dwarsliggen rond de begroting", href: "https://www.demorgen.be/politiek/ze-hebben-niet-eens-willen-luisteren-waarom-vooruit-blijft-dwarsliggen-rond-de-begroting~b93616bac/" },
+        { text: "VRT NWS, de kantelmomenten van het begrotingsoverleg", href: "https://www.vrt.be/vrtnws/nl/2026/11/17/begroting-tijdlijn-de-wever-koning-bouchez-vooruit/" },
+      ],
+    },
+  },
+  {
     slug: 'bladee-it-girl',
     title: 'Bladee - IT Girl',
     category: 'site-update',
