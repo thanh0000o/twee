@@ -82,7 +82,6 @@ export const BLOG_POSTS: BlogPost[] = [
     dateLabel: '18 November 2026, 17:05 CET',
     author: 'Thành Lambeets',
     wide: true,
-    blurred: true,
     body: [
       ["I still don't really know what to think of the government crisis, and that's why I'm writing about it. It started with the interview with Frank Vandenbroucke on Terzake (", ext("VRT NWS", "https://www.youtube.com/watch?v=LLyBr3uZWjw"), "), a VRT NWS report on the tax benefits for professional footballers (", ext("VRT NWS", "https://www.youtube.com/watch?v=QiABjiq9H94"), ") and an interview with Louis Tobback in Knack (", ext("Knack", "https://www.knack.be/nieuws/belgie/politiek/louis-tobback-vooruit-over-regering-de-wever-ik-zie-niet-hoe-dit-nog-te-redden-valt/"), "). This morning I talked about it for a long time with my father, and that conversation got me thinking further."],
       ["On Sunday 15 November, four parties said yes to Prime Minister De Wever's budget framework, and Vooruit said no. The king then gave the prime minister an extra week (", ext("De Morgen", "https://www.demorgen.be/snelnieuws/live-premier-de-wever-rondt-bilaterale-begrotingsgesprekken-af-nog-onduidelijk-hoe-gesprekken-nu-voortgaan~bf7e76f4/"), "). Since then I mostly hear noise: who leaked what to VTM, and who sat staring stoically at his papers. I wanted to know what lies underneath."],
