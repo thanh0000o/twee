@@ -50,6 +50,49 @@ const SRC = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'the-side-job',
+    title: 'the side job',
+    category: 'opinion',
+    topic: 'politics & economy',
+    dateTime: '2026-12-13T21:35:00+01:00',
+    dateLabel: '13 December 2026, 21:35 CET',
+    author: 'Thành Lambeets',
+    wide: true,
+    blurred: true,
+    body: [
+      ["A flexi-job is a side job on which you pay no taxes or social contributions. The employer does pay a contribution of 28 percent. You already need to work at least four-fifths or be retired. The system started in 2015 in the hospitality sector, as an alternative to undeclared work after the introduction of the white cash register. The De Wever government extended it to all sectors, although sectors can still refuse it, and raised the cap from 12,000 to 18,000 euros a year. In 2025 more than a quarter of a million Belgians worked as flexi-jobbers, 14 percent more than the year before (", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/06/05/kwart-miljoen-belgen-werkten-als-flexi-jobber/"), ")."],
+      ["Supporters mainly see advantages. People can easily earn something extra and employers use it to cover busy periods. The system was also meant to bring undeclared work into the open. Unizo, the organisation for the self-employed and SMEs, says that for many business owners it's \"the difference between being able to serve customers or having to turn them away\". According to economist Stijn Baert (UGent), there's no evidence that flexi-jobs push out regular jobs. He finds the extension to all sectors logical, but is against the higher cap (", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/06/05/flexijobs-economen-voor-en-nadelen/"), ")."],
+      ["Critics point to the costs. According to economist Ive Marx (UAntwerp), social security now misses out on about 130 million euros a year. The progressive think tank Minerva expects that to rise to 479 million by 2029 (", ext("Minerva", "https://www.denktankminerva.be/analyse/2025/5/13/analyse-van-de-inkomsten-die-de-sociale-zekerheid-misloopt-door-de-verlaagde-bijdragen-voor-studentenarbeid-en-flexi-jobs"), "). Marx also warns that outside hospitality, flexi-jobs can replace regular jobs, in shops for example. Someone doing the same work next to a flexi-jobber does pay normal taxes. Budget minister Van Peteghem (cd&v) also said it weighs on social security, and the Federal Planning Bureau advises limiting the system (", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/06/05/flexijobs-economen-voor-en-nadelen/"), ")."],
+      ["You can also look at it differently. Baert calls flexi-jobs \"buckets we put down so we don't have to repair the roof\". If regular work were taxed less, you'd keep more from your normal job and be less likely to need a second one. That would also help people who have no time for a side job."],
+      ["Only, that costs a lot more. Taxing all wages more lightly is about billions, while the federal deficit is already around 25 billion euros (", ext("Monitoring Committee", "https://bosa.belgium.be/nl/news/monitoringcomite-actualisatie-2026-raming-2027-en-meerjarenraming-2028-2031"), "). Compared to that, flexi-jobs are a cheap way to do something about the high taxes on labour."],
+      ["To me the real question is how we tax regular work more lightly, and who pays for that. You hear much less about that part of the debate than about the slogans."],
+      ["If you read it differently, leave a note in the ", guestbook("guestbook"), "."],
+    ],
+    sources: [
+      { text: "VRT NWS, a quarter of a million Belgians worked as flexi-jobbers", href: "https://www.vrt.be/vrtnws/nl/2026/06/05/kwart-miljoen-belgen-werkten-als-flexi-jobber/" },
+      { text: "VRT NWS, economists on the pros and cons of flexi-jobs", href: "https://www.vrt.be/vrtnws/nl/2026/06/05/flexijobs-economen-voor-en-nadelen/" },
+      { text: "Minerva, what social security misses through student work and flexi-jobs", href: "https://www.denktankminerva.be/analyse/2025/5/13/analyse-van-de-inkomsten-die-de-sociale-zekerheid-misloopt-door-de-verlaagde-bijdragen-voor-studentenarbeid-en-flexi-jobs" },
+      { text: "Monitoring Committee (BOSA), 2026 budget estimate", href: "https://bosa.belgium.be/nl/news/monitoringcomite-actualisatie-2026-raming-2027-en-meerjarenraming-2028-2031" },
+    ],
+    nl: {
+      body: [
+        ["Een flexi-job is een bijbaan waarop je geen belastingen of sociale bijdragen betaalt. De werkgever betaalt wel een bijdrage van 28 procent. Je moet al minstens viervijfde werken of met pensioen zijn. Het systeem kwam er in 2015 in de horeca, als alternatief voor zwartwerk na de invoering van de witte kassa. De regering-De Wever breidde het uit naar alle sectoren, al kunnen sectoren het nog weigeren, en trok het plafond op van 12.000 naar 18.000 euro per jaar. In 2025 werkten meer dan een kwart miljoen Belgen als flexi-jobber, 14 procent meer dan het jaar ervoor (", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/06/05/kwart-miljoen-belgen-werkten-als-flexi-jobber/"), ")."],
+        ["Voorstanders zien vooral voordelen. Mensen verdienen makkelijk iets bij en werkgevers vangen er drukke periodes mee op. Het systeem moest ook zwartwerk wit maken. Unizo, de organisatie van zelfstandigen en kmo's, zegt dat het voor veel ondernemers \"het verschil is tussen klanten kunnen bedienen of moeten weigeren\". Volgens econoom Stijn Baert (UGent) is er geen bewijs dat flexi-jobs gewone jobs verdringen. Hij vindt de uitbreiding naar alle sectoren logisch, maar is tegen het hogere plafond (", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/06/05/flexijobs-economen-voor-en-nadelen/"), ")."],
+        ["Critici wijzen op de kosten. Volgens econoom Ive Marx (UAntwerpen) loopt de sociale zekerheid nu ongeveer 130 miljoen euro per jaar mis. De progressieve denktank Minerva verwacht dat dat tegen 2029 oploopt tot 479 miljoen (", ext("Minerva", "https://www.denktankminerva.be/analyse/2025/5/13/analyse-van-de-inkomsten-die-de-sociale-zekerheid-misloopt-door-de-verlaagde-bijdragen-voor-studentenarbeid-en-flexi-jobs"), "). Marx waarschuwt ook dat flexi-jobs buiten de horeca gewone jobs kunnen vervangen, bijvoorbeeld in winkels. Wie naast een flexi-jobber hetzelfde werk doet, betaalt wel gewoon belastingen. Minister van Begroting Van Peteghem (cd&v) zei ook dat het weegt op de sociale zekerheid, en het Planbureau raadt aan het systeem in te perken (", ext("VRT NWS", "https://www.vrt.be/vrtnws/nl/2026/06/05/flexijobs-economen-voor-en-nadelen/"), ")."],
+        ["Je kan het ook anders bekijken. Baert noemt flexi-jobs \"emmers die we plaatsen om het dak niet te moeten repareren\". Als gewoon werk minder belast wordt, hou je in je normale job meer over en heb je minder snel een tweede job nodig. Dan help je ook wie geen tijd heeft voor een bijbaan."],
+        ["Alleen kost dat veel meer. Alle lonen lichter belasten gaat over miljarden, terwijl het federale tekort nu al rond 25 miljard euro ligt (", ext("Monitoringcomité", "https://bosa.belgium.be/nl/news/monitoringcomite-actualisatie-2026-raming-2027-en-meerjarenraming-2028-2031"), "). Flexi-jobs zijn in vergelijking een goedkope manier om iets aan de hoge lasten op arbeid te doen."],
+        ["Volgens mij is de echte vraag dus hoe we gewoon werk lichter belasten, en wie dat betaalt. Dat deel van het debat hoor je veel minder dan de slogans."],
+        ["Lees je het anders, laat dan iets achter in het ", guestbook("gastenboek"), "."],
+      ],
+      sources: [
+        { text: "VRT NWS, kwart miljoen Belgen werkten als flexi-jobber", href: "https://www.vrt.be/vrtnws/nl/2026/06/05/kwart-miljoen-belgen-werkten-als-flexi-jobber/" },
+        { text: "VRT NWS, economen over de voor- en nadelen van flexi-jobs", href: "https://www.vrt.be/vrtnws/nl/2026/06/05/flexijobs-economen-voor-en-nadelen/" },
+        { text: "Minerva, wat de sociale zekerheid misloopt door studentenarbeid en flexi-jobs", href: "https://www.denktankminerva.be/analyse/2025/5/13/analyse-van-de-inkomsten-die-de-sociale-zekerheid-misloopt-door-de-verlaagde-bijdragen-voor-studentenarbeid-en-flexi-jobs" },
+        { text: "Monitoringcomité (BOSA), begrotingsraming 2026", href: "https://bosa.belgium.be/nl/news/monitoringcomite-actualisatie-2026-raming-2027-en-meerjarenraming-2028-2031" },
+      ],
+    },
+  },
+  {
     slug: 'the-frame',
     title: 'the frame',
     category: 'opinion',
