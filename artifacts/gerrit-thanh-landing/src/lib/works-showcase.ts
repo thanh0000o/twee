@@ -154,13 +154,13 @@ export const showcase: Record<string, Showcase> = {
     views: [
       { file: s('first-portfolio-view-1'), thumb: s('first-portfolio-sq-1'), caption: "Desktop", w: 1500, h: 938 },
       { file: s('first-portfolio-view-2'), thumb: s('first-portfolio-sq-2'), caption: "Workspace", w: 1500, h: 1003 },
-      { file: s('first-portfolio-view-3'), thumb: s('first-portfolio-sq-3'), caption: "Image viewer", w: 1052, h: 1244 },
-      { file: s('first-portfolio-view-4'), thumb: s('first-portfolio-sq-4'), caption: "Collections", w: 1252, h: 1052 },
+      { file: s('first-portfolio-view-3'), thumb: s('first-portfolio-sq-3'), caption: "Collections", w: 1252, h: 1052 },
+      { file: s('first-portfolio-view-4'), thumb: s('first-portfolio-sq-4'), caption: "Image viewer", w: 1052, h: 1244 },
     ],
     lenses: [
-      { file: s('first-portfolio-lens-1'), view: 2, alt: "Colourful artwork opened in the image viewer" },
-      { file: s('first-portfolio-lens-2'), view: 3, alt: "Covers in the art gallery window" },
-      { file: s('first-portfolio-lens-3'), view: 1, alt: "Name mark in the workspace window" },
+      { file: s('first-portfolio-lens-1'), view: 1, alt: "Name mark in the workspace window" },
+      { file: s('first-portfolio-lens-2'), view: 2, alt: "Covers in the art gallery window" },
+      { file: s('first-portfolio-lens-3'), view: 0, alt: "A window on the Windows 95 style desktop" },
     ],
   },
 };

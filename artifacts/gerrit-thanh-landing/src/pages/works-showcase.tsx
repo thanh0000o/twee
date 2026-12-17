@@ -67,8 +67,6 @@ const KINDS = ['all', 'Web', 'AI', 'Research', 'Visual'] as const;
 type Kind = (typeof KINDS)[number];
 
 const pad = (value: number) => String(value).padStart(2, '0');
-const years = works.map((work) => Number(work.year)).filter(Boolean);
-const YEAR_RANGE = `${Math.min(...years)}–${Math.max(...years)}`;
 
 export const WorksShowcase: FC = () => {
   const palette = useSavedPalette();
@@ -193,38 +191,26 @@ export const WorksShowcase: FC = () => {
       </header>
 
       <div className="ws-stage">
-        {/* The curve, drawn once on arrival, with two soft echoes behind it. */}
+        {/* The curve, drawn once on arrival. */}
         <svg className="ws-curve" viewBox="0 0 1100 700" aria-hidden="true">
           <defs>
             <linearGradient id="ws-ink" x1="0" y1="700" x2="0" y2="0" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#000" stopOpacity="0" />
               <stop offset=".05" stopColor="#000" stopOpacity="1" />
-              <stop offset=".86" stopColor="#000" stopOpacity="1" />
+              <stop offset=".94" stopColor="#000" stopOpacity="1" />
               <stop offset="1" stopColor="#000" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path className="ws-curve-echo" d={CURVE_PATH} transform="translate(-10 6)" />
-          <path className="ws-curve-echo ws-curve-echo--far" d={CURVE_PATH} transform="translate(-20 12)" />
           <path className="ws-curve-ink" d={CURVE_PATH} pathLength={1} stroke="url(#ws-ink)" />
         </svg>
 
         <nav className="ws-kinds" aria-label="Filter projects by kind">
-          {KINDS.map((item) => {
-            const count = item === 'all' ? works.length : works.filter((entryWork) => entryWork.kind === item).length;
-            return (
-              <button
-                key={item}
-                type="button"
-                className="ws-kind"
-                aria-pressed={kind === item}
-                onClick={() => chooseKind(item)}
-              >
-                <span className="ws-kind-slashes" aria-hidden="true">//</span>
-                {item === 'all' ? 'all work' : item.toLowerCase()}
-                <span className="ws-kind-count">{pad(count)}</span>
-              </button>
-            );
-          })}
+          {KINDS.map((item) => (
+            <button key={item} type="button" className="ws-kind" aria-pressed={kind === item} onClick={() => chooseKind(item)}>
+              <span className="ws-sphere" aria-hidden="true" />
+              {`{${item === 'all' ? 'all work' : item.toLowerCase()}}`}
+            </button>
+          ))}
         </nav>
 
         <ol className="ws-pills" key={kind} aria-label="Projects">
@@ -253,11 +239,6 @@ export const WorksShowcase: FC = () => {
           })}
         </ol>
 
-        {/* A small sphere circles the big lens, like the beads on the landing page. */}
-        <span className="ws-orbit" aria-hidden="true" style={{ '--x': LENS_SLOTS[0].x, '--y': LENS_SLOTS[0].y } as CSSProperties}>
-          <span className="ws-sphere" />
-        </span>
-
         {/* Three lenses with details of the project. Click a small one to bring it forward. */}
         <div className="ws-lenses" key={`lenses-${active}`}>
           {entry.lenses.map((lens, index) => {
@@ -278,10 +259,8 @@ export const WorksShowcase: FC = () => {
                   '--i': index,
                 } as CSSProperties}
               >
-                <span className="ws-lens-float">
-                  <span className="ws-lens-glass">
-                    <img src={workAssetUrl(lens.file)} alt="" width={440} height={440} />
-                  </span>
+                <span className="ws-lens-glass">
+                  <img src={workAssetUrl(lens.file)} alt="" width={440} height={440} />
                 </span>
               </button>
             );
@@ -333,41 +312,37 @@ export const WorksShowcase: FC = () => {
             );
           })}
           <p className="ws-caption" key={`caption-${currentView.file}`}>
-            {`{fig. ${pad(view + 1)}/${pad(entry.views.length)}}`} {currentView.caption}
+            {`{${view + 1}/${entry.views.length}}`} {currentView.caption}
           </p>
         </div>
 
         <div className="ws-under">
           <div className="ws-steps">
             <button type="button" className="ws-step" onClick={() => step(-1)} aria-label="Previous project">
-              <span className="ws-sphere" aria-hidden="true" />{'{previous}'}
+              {'{previous}'}
             </button>
             <span className="ws-count" aria-live="polite">{`${pad(position + 1)} / ${pad(visible.length)}`}</span>
             <button type="button" className="ws-step" onClick={() => step(1)} aria-label="Next project">
-              {'{next}'}<span className="ws-sphere" aria-hidden="true" />
+              {'{next}'}
             </button>
           </div>
         </div>
 
         <section className="ws-info" key={`info-${active}`} aria-live="polite">
-          <p className="ws-number">{`{no. ${pad(active + 1)}}`}</p>
           <h2>{name}</h2>
           {note && <p className="ws-note">{note}</p>}
           <p className="ws-blurb">{entry.blurb}</p>
           <dl className="ws-meta">
-            <div><dt>Year</dt><dd>{work.year ?? '–'}</dd></div>
-            <div><dt>Kind</dt><dd>{work.kind}</dd></div>
-            <div><dt>Context</dt><dd>{work.context}</dd></div>
+            <div><dt>{'{year}'}</dt><dd>{work.year ?? '–'}</dd></div>
+            <div><dt>{'{kind}'}</dt><dd>{work.kind}</dd></div>
+            <div><dt>{'{context}'}</dt><dd>{work.context}</dd></div>
           </dl>
           <Link href={projectHref} className="ws-open">
             <span className="ws-sphere" aria-hidden="true" />{'{open project}'}
           </Link>
         </section>
 
-        <p className="ws-sign" aria-hidden="true">
-          <span className="ws-sign-name">thành lambeets</span>
-          <span>{`{selected work, ${YEAR_RANGE}}`}</span>
-        </p>
+        <p className="ws-sign">{'{selected work by thành lambeets}'}</p>
       </div>
     </main>
   );
