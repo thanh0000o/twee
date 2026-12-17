@@ -7,59 +7,37 @@ import { getRememberedWorkSelection, rememberWorkIndex, works, workTitleParts, t
 import { showcase } from '../lib/works-showcase';
 import '../styles/works-showcase.css';
 
-/* The works overview as a mid-2000s portfolio: a list of {labels} like the landing page's, three round photo
-   lenses and one large image. The twist is the curved line from the landing page: every project
-   hangs on it like a bead, and the lenses ride its upper sweep.
+/* The works overview, laid out like a portfolio site from around 2006: a short list on the left,
+   three round pictures in a row above the work, a stack of square thumbnails under the list and
+   the title at the bottom left. From the landing page it borrows the {labels}, the glossy spheres
+   and one thin curved line.
    Everything is placed in one 1100 x 700 drawing, so it scales as a whole. */
 
-type Point = { x: number; y: number };
-type Segment = [Point, Point, Point, Point];
+// One large circle, of which only the lower left arc is drawn: it runs through the list,
+// past the thumbnails and out at the bottom.
+const ARC = { cx: 1630, cy: -100, r: 1500 };
+const arcX = (y: number) => ARC.cx - Math.sqrt(ARC.r * ARC.r - (y - ARC.cy) * (y - ARC.cy));
+const ARC_PATH = `M${arcX(96).toFixed(1)},96A${ARC.r},${ARC.r} 0 0 0 ${arcX(700).toFixed(1)},700`;
 
-// The same kind of sweep as the landing page: almost upright at the bottom, bending to the top right.
-const SEGMENTS: Segment[] = [
-  [{ x: 262, y: 694 }, { x: 264, y: 580 }, { x: 276, y: 420 }, { x: 318, y: 344 }],
-  [{ x: 318, y: 344 }, { x: 372, y: 248 }, { x: 470, y: 164 }, { x: 600, y: 106 }],
-  [{ x: 600, y: 106 }, { x: 700, y: 62 }, { x: 800, y: 34 }, { x: 900, y: 14 }],
-];
-const CURVE_PATH = SEGMENTS.map(([a, b, c, d], index) =>
-  `${index === 0 ? `M${a.x},${a.y}` : ''}C${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}`).join('');
+const LIST_TOP = 150;
+const LIST_STEP = 22;
+const THUMB_TOP = 398;
+const THUMB_STEP = 50;
+const THUMB_SIZE = 44;
 
-const pointAt = ([a, b, c, d]: Segment, t: number): Point => {
-  const u = 1 - t;
-  const mix = (p: 'x' | 'y') => u * u * u * a[p] + 3 * u * u * t * b[p] + 3 * u * t * t * c[p] + t * t * t * d[p];
-  return { x: mix('x'), y: mix('y') };
-};
-const SAMPLES: Point[] = SEGMENTS.flatMap((segment) => Array.from({ length: 80 }, (_, i) => pointAt(segment, i / 79)));
-/** Where the curve is at a given height. */
-const curveX = (y: number) => {
-  for (let i = 1; i < SAMPLES.length; i += 1) {
-    const from = SAMPLES[i - 1];
-    const to = SAMPLES[i];
-    if (y <= from.y && y >= to.y) {
-      const span = from.y - to.y || 1;
-      return from.x + ((from.y - y) / span) * (to.x - from.x);
-    }
-  }
-  return SAMPLES[0].x;
-};
-
-// The three lenses sit on the upper sweep, shrinking towards the top right.
-const LENS_SIZE = 152;
+// The three round pictures stand in a row, tops level: large, medium, small.
+const LENS_SIZE = 136;
 const LENS_SLOTS = [
-  { ...pointAt(SEGMENTS[1], 0.86), size: 152 },
-  { ...pointAt(SEGMENTS[2], 0.32), size: 92 },
-  { ...pointAt(SEGMENTS[2], 0.7), size: 56 },
+  { x: 480, y: 112, size: 136 },
+  { x: 592, y: 90, size: 92 },
+  { x: 670, y: 74, size: 60 },
 ];
-// On a phone the lenses are laid out in a simple row, measured in vw.
+// On a phone they are laid out the same way, measured in vw.
 const LENS_SLOTS_MOBILE = [
   { x: 23, y: 23, size: 44 },
-  { x: 60, y: 17, size: 27 },
-  { x: 84, y: 11, size: 16 },
+  { x: 59, y: 15, size: 28 },
+  { x: 82, y: 10, size: 18 },
 ];
-
-const PILL_TOP = 214;
-const PILL_STEP = 26;
-
 
 export const WorksShowcase: FC = () => {
   const palette = useSavedPalette();
@@ -67,7 +45,7 @@ export const WorksShowcase: FC = () => {
   const [, navigate] = useLocation();
   const [active, setActive] = useState(() => getRememberedWorkSelection() ?? 0);
   const [view, setView] = useState(0);
-  // Which lens sits in which slot: lensOrder[slot] = lens index. The first slot is the big one.
+  // Which picture sits in which place: lensOrder[place] = picture. The first place is the large one.
   const [lensOrder, setLensOrder] = useState([0, 1, 2]);
   const hoverTimer = useRef<number | undefined>(undefined);
 
@@ -97,16 +75,12 @@ export const WorksShowcase: FC = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-
   const select = (index: number) => {
     if (index === active) return;
     setActive(index);
     setView(0);
     setLensOrder([0, 1, 2]);
     rememberWorkIndex(index);
-  };
-  const step = (direction: 1 | -1) => {
-    select((active + direction + works.length) % works.length);
   };
 
   const work: Work = works[active];
@@ -129,7 +103,7 @@ export const WorksShowcase: FC = () => {
 
   // Hovering shows a project (after a short pause, so sweeping over the list stays calm);
   // clicking the project that is already showing opens it.
-  const pillHandlers = (index: number) => ({
+  const itemHandlers = (index: number) => ({
     onPointerEnter: (event: React.PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
       window.clearTimeout(hoverTimer.current);
@@ -142,8 +116,8 @@ export const WorksShowcase: FC = () => {
       else select(index);
     },
     onKeyDown: (event: KeyboardEvent) => {
-      if (event.key === 'ArrowDown') { event.preventDefault(); step(1); }
-      if (event.key === 'ArrowUp') { event.preventDefault(); step(-1); }
+      if (event.key === 'ArrowDown') { event.preventDefault(); select((active + 1) % works.length); }
+      if (event.key === 'ArrowUp') { event.preventDefault(); select((active - 1 + works.length) % works.length); }
     },
   });
 
@@ -171,47 +145,39 @@ export const WorksShowcase: FC = () => {
       </header>
 
       <div className="ws-stage">
-        {/* The curve, drawn once on arrival. */}
         <svg className="ws-curve" viewBox="0 0 1100 700" aria-hidden="true">
           <defs>
-            <linearGradient id="ws-ink" x1="0" y1="700" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+            <linearGradient id="ws-ink" x1="0" y1="96" x2="0" y2="700" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#000" stopOpacity="0" />
-              <stop offset=".05" stopColor="#000" stopOpacity="1" />
-              <stop offset=".94" stopColor="#000" stopOpacity="1" />
+              <stop offset=".08" stopColor="#000" stopOpacity="1" />
+              <stop offset=".82" stopColor="#000" stopOpacity="1" />
               <stop offset="1" stopColor="#000" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <path className="ws-curve-ink" d={CURVE_PATH} pathLength={1} stroke="url(#ws-ink)" />
+          <path className="ws-curve-ink" d={ARC_PATH} pathLength={1} stroke="url(#ws-ink)" />
         </svg>
 
-        <ol className="ws-pills" aria-label="Projects">
+        <ol className="ws-list" aria-label="Projects">
           {works.map((item, index) => {
-            const row = index;
-            const y = PILL_TOP + row * PILL_STEP;
+            const y = LIST_TOP + index * LIST_STEP;
             return (
-              <li
-                key={item.cover.file}
-                className="ws-pill-row"
-                style={{ '--x': curveX(y), '--y': y, '--i': row, '--dot': item.accent } as CSSProperties}
-              >
+              <li key={item.cover.file} style={{ '--x': arcX(y), '--y': y, '--i': index, '--dot': item.accent } as CSSProperties}>
                 <button
                   type="button"
-                  className="ws-pill"
+                  className="ws-item"
                   aria-current={index === active ? 'true' : undefined}
                   aria-label={`${workTitleParts(item.title).name}${index === active ? ', open project' : ''}`}
-                  {...pillHandlers(index)}
+                  {...itemHandlers(index)}
                 >
-                  <span className="ws-pill-label">{`{${workTitleParts(item.title).name.toLowerCase()}}`}</span>
-                  <span className="ws-bead">
-                    <img src={workAssetUrl(showcase[item.href ?? ''].icon)} alt="" width={80} height={80} />
-                  </span>
+                  <span className="ws-sphere ws-dot" aria-hidden="true" />
+                  <span className="ws-label">{`{${workTitleParts(item.title).name.toLowerCase()}}`}</span>
                 </button>
               </li>
             );
           })}
         </ol>
 
-        {/* Three lenses with details of the project. Click a small one to bring it forward. */}
+        {/* Three round pictures with details of the project. Click a small one to bring it forward. */}
         <div className="ws-lenses" key={`lenses-${active}`}>
           {entry.lenses.map((lens, index) => {
             const slot = lensOrder.indexOf(index);
@@ -222,7 +188,6 @@ export const WorksShowcase: FC = () => {
                 key={lens.file}
                 type="button"
                 className="ws-lens"
-                data-slot={slot}
                 aria-label={`${lens.alt}. Show this part of the project.`}
                 onClick={() => pickLens(index)}
                 style={{
@@ -238,6 +203,26 @@ export const WorksShowcase: FC = () => {
             );
           })}
         </div>
+
+        {/* Square thumbnails step down along the line, like the stack on the old sites. */}
+        <ol className="ws-thumbs" key={`thumbs-${active}`} aria-label="Images of this project">
+          {entry.views.map((item, index) => {
+            const y = THUMB_TOP + index * THUMB_STEP;
+            return (
+              <li key={item.file} style={{ '--x': arcX(y + THUMB_SIZE / 2) + 14, '--y': y, '--i': index } as CSSProperties}>
+                <button
+                  type="button"
+                  className="ws-thumb"
+                  aria-pressed={index === view}
+                  aria-label={`Show image ${index + 1}: ${item.caption}`}
+                  onClick={() => setView(index)}
+                >
+                  <img src={workAssetUrl(item.thumb)} alt="" width={176} height={176} />
+                </button>
+              </li>
+            );
+          })}
+        </ol>
 
         <div className="ws-view">
           {layers.map((layer, index) => {
@@ -269,11 +254,8 @@ export const WorksShowcase: FC = () => {
           <h2>{name}</h2>
           {note && <p className="ws-note">{note}</p>}
           <p className="ws-note">{[work.year, work.kind].filter(Boolean).join(', ')}</p>
-          <Link href={projectHref} className="ws-open">
-            <span className="ws-sphere" aria-hidden="true" />{'{open project}'}
-          </Link>
+          <Link href={projectHref} className="ws-open">{'{open project}'}</Link>
         </section>
-
       </div>
     </main>
   );
