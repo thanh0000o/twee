@@ -36,7 +36,7 @@
   cursor: pointer;
 }
 .ws-stage ol { list-style: none; margin: 0; padding: 0; }
-.ws-stage p, .ws-stage h2, .ws-stage dl, .ws-stage dd { margin: 0; }
+.ws-stage p, .ws-stage h2 { margin: 0; }
 
 /* A small glossy sphere, the same recipe as the ones on the landing page. */
 .ws-sphere {
@@ -53,8 +53,6 @@
 }
 
 /* The site's own hover: a soft glow behind the label. */
-.ws-kind:is(:hover, :focus-visible),
-.ws-step:is(:hover, :focus-visible),
 .ws-open:is(:hover, :focus-visible) {
   background: var(--return-glow);
   box-shadow: 0 0 4px var(--return-glow);
@@ -77,28 +75,6 @@
   stroke-dasharray: 1;
   animation: ws-draw 900ms var(--ws-ease) backwards;
 }
-
-/* ---- Kind filter, top left ---- */
-.ws-kinds {
-  position: absolute;
-  left: calc(30 * var(--u));
-  top: calc(40 * var(--u));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(3 * var(--u));
-}
-.ws-stage .ws-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(6 * var(--u));
-  padding: 0 1px;
-  color: var(--ws-mute);
-  transition: color 200ms ease-out;
-}
-.ws-kind .ws-sphere { opacity: 0; transition: opacity 200ms ease-out; }
-.ws-kind:is(:hover, :focus-visible), .ws-kind[aria-pressed='true'] { color: #000; }
-.ws-kind[aria-pressed='true'] .ws-sphere { opacity: 1; }
 
 /* ---- Project buttons: each ends in a photo bead that sits on the curve ---- */
 .ws-pill-row {
@@ -139,7 +115,7 @@
   box-shadow: calc(1 * var(--u)) calc(2 * var(--u)) calc(3 * var(--u)) rgba(0, 15, 35, .35);
   transition: transform 300ms var(--ws-ease);
 }
-.ws-bead img, .ws-lens-glass img, .ws-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ws-bead img, .ws-lens-glass img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Glass shine over a photo. */
 .ws-bead::after, .ws-lens-glass::after {
   content: '';
@@ -193,28 +169,6 @@
 }
 .ws-lens:focus-visible { outline: 1px dotted #000; outline-offset: 3px; }
 
-/* ---- Thumbnails stepping along the curve ---- */
-.ws-thumbs > li {
-  position: absolute;
-  left: calc(var(--x) * var(--u));
-  top: calc(var(--y) * var(--u));
-  animation: ws-rise 420ms var(--ws-ease) backwards;
-  animation-delay: calc(var(--i) * 50ms + 80ms);
-}
-.ws-stage .ws-thumb {
-  display: block;
-  width: calc(56 * var(--u));
-  height: calc(56 * var(--u));
-  border: .8px solid var(--ws-ink);
-  background: #fff;
-  box-shadow: calc(3 * var(--u)) calc(4 * var(--u)) calc(7 * var(--u)) rgba(0, 20, 50, .24);
-  opacity: .55;
-  transition: transform 300ms var(--ws-ease), opacity 200ms ease-out;
-}
-.ws-thumb:is(:hover, :focus-visible) { opacity: 1; }
-.ws-thumb[aria-pressed='true'] { opacity: 1; transform: translateX(calc(6 * var(--u))); }
-.ws-thumb:focus-visible { outline: 1px dotted #000; outline-offset: 3px; }
-
 /* ---- The work itself ---- */
 .ws-view {
   position: absolute;
@@ -240,31 +194,17 @@
   box-shadow: calc(7 * var(--u)) calc(10 * var(--u)) calc(20 * var(--u)) rgba(0, 25, 70, .22);
 }
 .ws-view-link:focus-visible { outline: 1px dotted #000; outline-offset: 4px; }
-.ws-caption { color: var(--ws-mute); animation: ws-fade 450ms ease-out 120ms backwards; }
-
-.ws-under {
-  position: absolute;
-  right: calc(50 * var(--u));
-  top: calc(612 * var(--u));
-}
-.ws-steps { display: flex; align-items: baseline; gap: calc(12 * var(--u)); white-space: nowrap; }
-.ws-stage .ws-step { padding: 0 1px; }
-.ws-count { color: var(--ws-mute); font-variant-numeric: tabular-nums; }
-
 /* ---- Title and text, bottom left ---- */
 .ws-info {
   position: absolute;
   left: calc(30 * var(--u));
-  top: calc(512 * var(--u));
+  top: calc(560 * var(--u));
   width: calc(200 * var(--u));
   line-height: 1.32;
   animation: ws-fade 450ms ease-out backwards;
 }
 .ws-info h2 { font: inherit; }
 .ws-note { color: var(--ws-mute); }
-.ws-blurb, .ws-meta { margin-top: calc(9 * var(--u)) !important; }
-.ws-meta > div { display: flex; gap: calc(6 * var(--u)); }
-.ws-meta dt { flex: none; width: calc(54 * var(--u)); color: var(--ws-mute); }
 .ws-open {
   display: inline-flex;
   align-items: center;
@@ -273,14 +213,6 @@
   padding: 0 1px;
   color: #000;
   text-decoration: none;
-}
-
-/* ---- One quiet line, bottom right ---- */
-.ws-sign {
-  position: absolute;
-  right: calc(50 * var(--u));
-  top: calc(664 * var(--u));
-  color: var(--ws-mute);
 }
 
 @keyframes ws-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -304,8 +236,7 @@
     gap: 18px;
   }
   .ws-curve { display: none; }
-  .ws-kinds, .ws-pill-row, .ws-thumbs > li, .ws-view, .ws-under, .ws-info, .ws-sign { position: static; inset: auto; transform: none; width: auto; height: auto; }
-  .ws-kinds { order: 1; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+  .ws-pill-row, .ws-view, .ws-info { position: static; inset: auto; transform: none; width: auto; height: auto; }
   .ws-pills { order: 2; display: flex; flex-wrap: wrap; gap: 9px 8px; }
   .ws-pill { flex-direction: row-reverse; }
   .ws-pill-label { margin: 0 0 0 calc(-10 * var(--u)); padding: 0 calc(11 * var(--u)) 0 calc(17 * var(--u)); height: calc(24 * var(--u)); }
@@ -321,11 +252,7 @@
   }
   .ws-view { order: 4; position: relative; gap: 10px; }
   .ws-view-link img { max-width: 100%; max-height: 72vh; }
-  .ws-thumbs { order: 5; display: flex; gap: 12px; }
-  .ws-thumb[aria-pressed='true'] { transform: none; }
-  .ws-under { order: 6; }
   .ws-info { order: 7; max-width: 46ch; }
-  .ws-sign { order: 8; }
 }
 
 @media (prefers-reduced-motion: reduce) {

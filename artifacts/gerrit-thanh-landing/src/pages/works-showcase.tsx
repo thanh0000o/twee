@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FC, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FC, type KeyboardEvent } from 'react';
 import { Link, useLocation } from 'wouter';
 import { BlogReturnLink, useBlogOrigin, withBlogOrigin } from '../components/blog-return-link';
 import { useSavedPalette } from '../hooks/use-saved-palette';
@@ -7,8 +7,8 @@ import { getRememberedWorkSelection, rememberWorkIndex, works, workTitleParts, t
 import { showcase } from '../lib/works-showcase';
 import '../styles/works-showcase.css';
 
-/* The works overview as a mid-2000s portfolio: a list of glossy buttons, round photo lenses
-   and a stack of thumbnails. The twist is the curved line from the landing page: every project
+/* The works overview as a mid-2000s portfolio: a list of glossy buttons, three round photo
+   lenses and one large image. The twist is the curved line from the landing page: every project
    hangs on it like a bead, and the lenses ride its upper sweep.
    Everything is placed in one 1100 x 700 drawing, so it scales as a whole. */
 
@@ -59,20 +59,12 @@ const LENS_SLOTS_MOBILE = [
 
 const PILL_TOP = 214;
 const PILL_STEP = 26;
-const THUMB_TOP = 328;
-const THUMB_STEP = 68;
-const THUMB_SIZE = 56;
 
-const KINDS = ['all', 'Web', 'AI', 'Research', 'Visual'] as const;
-type Kind = (typeof KINDS)[number];
-
-const pad = (value: number) => String(value).padStart(2, '0');
 
 export const WorksShowcase: FC = () => {
   const palette = useSavedPalette();
   const fromBlog = useBlogOrigin();
   const [, navigate] = useLocation();
-  const [kind, setKind] = useState<Kind>('all');
   const [active, setActive] = useState(() => getRememberedWorkSelection() ?? 0);
   const [view, setView] = useState(0);
   // Which lens sits in which slot: lensOrder[slot] = lens index. The first slot is the big one.
@@ -105,10 +97,6 @@ export const WorksShowcase: FC = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const visible = useMemo(
-    () => works.map((work, index) => ({ work, index })).filter(({ work }) => kind === 'all' || work.kind === kind),
-    [kind],
-  );
 
   const select = (index: number) => {
     if (index === active) return;
@@ -117,15 +105,8 @@ export const WorksShowcase: FC = () => {
     setLensOrder([0, 1, 2]);
     rememberWorkIndex(index);
   };
-  const chooseKind = (next: Kind) => {
-    setKind(next);
-    const first = works.findIndex((work) => next === 'all' || work.kind === next);
-    if (next !== 'all' && works[active].kind !== next && first !== -1) select(first);
-  };
   const step = (direction: 1 | -1) => {
-    const position = visible.findIndex(({ index }) => index === active);
-    const next = visible[(position + direction + visible.length) % visible.length];
-    if (next) select(next.index);
+    select((active + direction + works.length) % works.length);
   };
 
   const work: Work = works[active];
@@ -134,7 +115,6 @@ export const WorksShowcase: FC = () => {
   const projectHref = withBlogOrigin(href, fromBlog);
   const { name, note } = workTitleParts(work.title);
   const currentView = entry.views[Math.min(view, entry.views.length - 1)];
-  const position = visible.findIndex(({ index }) => index === active);
 
   // The other images of the project that is showing.
   useEffect(() => {
@@ -204,17 +184,9 @@ export const WorksShowcase: FC = () => {
           <path className="ws-curve-ink" d={CURVE_PATH} pathLength={1} stroke="url(#ws-ink)" />
         </svg>
 
-        <nav className="ws-kinds" aria-label="Filter projects by kind">
-          {KINDS.map((item) => (
-            <button key={item} type="button" className="ws-kind" aria-pressed={kind === item} onClick={() => chooseKind(item)}>
-              <span className="ws-sphere" aria-hidden="true" />
-              {`{${item === 'all' ? 'all work' : item.toLowerCase()}}`}
-            </button>
-          ))}
-        </nav>
-
-        <ol className="ws-pills" key={kind} aria-label="Projects">
-          {visible.map(({ work: item, index }, row) => {
+        <ol className="ws-pills" aria-label="Projects">
+          {works.map((item, index) => {
+            const row = index;
             const y = PILL_TOP + row * PILL_STEP;
             return (
               <li
@@ -267,26 +239,6 @@ export const WorksShowcase: FC = () => {
           })}
         </div>
 
-        {/* The thumbnails step along the curve, like the stack of squares on the old sites. */}
-        <ol className="ws-thumbs" key={`thumbs-${active}`} aria-label="Images of this project">
-          {entry.views.map((item, index) => {
-            const y = THUMB_TOP + index * THUMB_STEP;
-            return (
-              <li key={item.file} style={{ '--x': curveX(y + THUMB_SIZE / 2) + 42, '--y': y, '--i': index } as CSSProperties}>
-                <button
-                  type="button"
-                  className="ws-thumb"
-                  aria-pressed={index === view}
-                  aria-label={`Show image ${index + 1}: ${item.caption}`}
-                  onClick={() => setView(index)}
-                >
-                  <img src={workAssetUrl(item.thumb)} alt="" width={176} height={176} />
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-
         <div className="ws-view">
           {layers.map((layer, index) => {
             const leaving = index < layers.length - 1;
@@ -311,38 +263,17 @@ export const WorksShowcase: FC = () => {
               </Link>
             );
           })}
-          <p className="ws-caption" key={`caption-${currentView.file}`}>
-            {`{${view + 1}/${entry.views.length}}`} {currentView.caption}
-          </p>
-        </div>
-
-        <div className="ws-under">
-          <div className="ws-steps">
-            <button type="button" className="ws-step" onClick={() => step(-1)} aria-label="Previous project">
-              {'{previous}'}
-            </button>
-            <span className="ws-count" aria-live="polite">{`${pad(position + 1)} / ${pad(visible.length)}`}</span>
-            <button type="button" className="ws-step" onClick={() => step(1)} aria-label="Next project">
-              {'{next}'}
-            </button>
-          </div>
         </div>
 
         <section className="ws-info" key={`info-${active}`} aria-live="polite">
           <h2>{name}</h2>
           {note && <p className="ws-note">{note}</p>}
-          <p className="ws-blurb">{entry.blurb}</p>
-          <dl className="ws-meta">
-            <div><dt>{'{year}'}</dt><dd>{work.year ?? '–'}</dd></div>
-            <div><dt>{'{kind}'}</dt><dd>{work.kind}</dd></div>
-            <div><dt>{'{context}'}</dt><dd>{work.context}</dd></div>
-          </dl>
+          <p className="ws-note">{[work.year, work.kind].filter(Boolean).join(', ')}</p>
           <Link href={projectHref} className="ws-open">
             <span className="ws-sphere" aria-hidden="true" />{'{open project}'}
           </Link>
         </section>
 
-        <p className="ws-sign">{'{selected work by thành lambeets}'}</p>
       </div>
     </main>
   );
