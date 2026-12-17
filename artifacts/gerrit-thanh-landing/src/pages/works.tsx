@@ -1,1 +1,1 @@
-export { WorksIndex as Works } from './works-index';
+export { WorksShowcase as Works } from './works-showcase';
