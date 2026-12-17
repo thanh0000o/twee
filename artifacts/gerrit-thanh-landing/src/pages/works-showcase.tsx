@@ -7,7 +7,7 @@ import { getRememberedWorkSelection, rememberWorkIndex, works, workTitleParts, t
 import { showcase } from '../lib/works-showcase';
 import '../styles/works-showcase.css';
 
-/* The works overview as a mid-2000s portfolio: a list of glossy buttons, three round photo
+/* The works overview as a mid-2000s portfolio: a list of {labels} like the landing page's, three round photo
    lenses and one large image. The twist is the curved line from the landing page: every project
    hangs on it like a bead, and the lenses ride its upper sweep.
    Everything is placed in one 1100 x 700 drawing, so it scales as a whole. */
@@ -201,7 +201,7 @@ export const WorksShowcase: FC = () => {
                   aria-label={`${workTitleParts(item.title).name}${index === active ? ', open project' : ''}`}
                   {...pillHandlers(index)}
                 >
-                  <span className="ws-pill-label">{workTitleParts(item.title).name}</span>
+                  <span className="ws-pill-label">{`{${workTitleParts(item.title).name.toLowerCase()}}`}</span>
                   <span className="ws-bead">
                     <img src={workAssetUrl(showcase[item.href ?? ''].icon)} alt="" width={80} height={80} />
                   </span>

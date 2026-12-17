@@ -90,18 +90,15 @@
   animation: ws-pill-in 450ms var(--ws-ease) backwards;
   animation-delay: calc(var(--i) * 30ms + 150ms);
 }
+/* The label is written like the links on the landing page: {in braces}, underlined, no button. */
 .ws-pill-label {
-  height: calc(19 * var(--u));
-  padding: 0 calc(21 * var(--u)) 0 calc(11 * var(--u));
-  margin-right: calc(-11 * var(--u));
-  display: inline-flex;
-  align-items: center;
-  border: .7px solid #8d949e;
-  border-radius: 999px;
-  background: linear-gradient(#fff, #f3f5f8 52%, #dde1e8);
-  box-shadow: inset 0 1px 0 #fff, 0 calc(1 * var(--u)) calc(2.5 * var(--u)) rgba(0, 20, 50, .2);
-  color: #2b3038;
-  transition: transform 250ms var(--ws-ease), border-color 200ms ease-out, color 200ms ease-out;
+  margin-right: calc(8 * var(--u));
+  padding: 0 2px;
+  line-height: 1.15;
+  text-decoration-line: underline;
+  text-decoration-thickness: calc(.65 * var(--u));
+  text-underline-offset: calc(2.5 * var(--u));
+  transition: background-color 120ms ease-out, box-shadow 140ms ease-out;
 }
 .ws-bead {
   position: relative;
@@ -127,16 +124,16 @@
     radial-gradient(circle at 46% 44%, transparent 60%, rgba(0, 12, 40, .2) 100%);
   pointer-events: none;
 }
-.ws-pill:is(:hover, :focus-visible) .ws-pill-label { transform: translateX(calc(3 * var(--u))); color: #000; }
+/* Hover and the chosen project get the site's soft glow, in the colour of that project. */
+.ws-pill:is(:hover, :focus-visible) .ws-pill-label,
 .ws-pill[aria-current='true'] .ws-pill-label {
-  transform: translateX(calc(3 * var(--u)));
-  border-color: color-mix(in srgb, var(--dot) 55%, #4a4f58);
-  background: linear-gradient(#fff, color-mix(in srgb, var(--dot) 12%, #fff) 52%, color-mix(in srgb, var(--dot) 30%, #fff));
-  color: #000;
+  --glow: color-mix(in srgb, var(--dot) 45%, #fff);
+  background-color: var(--glow);
+  box-shadow: 0 0 calc(7 * var(--u)) calc(1 * var(--u)) var(--glow);
 }
 .ws-pill[aria-current='true'] .ws-bead { transform: scale(1.22); }
 .ws-pill:focus-visible { outline: none; }
-.ws-pill:focus-visible .ws-pill-label { outline: 1px dotted #000; outline-offset: 2px; }
+.ws-pill:focus-visible .ws-pill-label { outline: 1px dotted #000; outline-offset: 3px; }
 
 /* ---- Lenses on the upper sweep ---- */
 .ws-lenses { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
@@ -237,11 +234,10 @@
   }
   .ws-curve { display: none; }
   .ws-pill-row, .ws-view, .ws-info { position: static; inset: auto; transform: none; width: auto; height: auto; }
-  .ws-pills { order: 2; display: flex; flex-wrap: wrap; gap: 9px 8px; }
+  .ws-pills { order: 2; display: flex; flex-wrap: wrap; gap: 10px 14px; }
   .ws-pill { flex-direction: row-reverse; }
-  .ws-pill-label { margin: 0 0 0 calc(-10 * var(--u)); padding: 0 calc(11 * var(--u)) 0 calc(17 * var(--u)); height: calc(24 * var(--u)); }
-  .ws-bead { z-index: 1; width: calc(27 * var(--u)); height: calc(27 * var(--u)); }
-  .ws-pill:is(:hover, :focus-visible) .ws-pill-label, .ws-pill[aria-current='true'] .ws-pill-label { transform: none; }
+  .ws-pill-label { margin: 0 0 0 calc(6 * var(--u)); }
+  .ws-bead { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
   .ws-pill[aria-current='true'] .ws-bead { transform: scale(1.1); }
   .ws-lenses { order: 3; position: relative; inset: auto; height: calc(46 * var(--v)); }
   .ws-stage .ws-lens {
