@@ -300,5 +300,7 @@ export const LandingPanel: FC<{ signalImage: string }> = ({ signalImage }) => (
       <path className="home-frame-reveal" pathLength="1" d="M451.59 131.38H80.58V444.56H451.59" />
       <path className="home-frame-reveal home-frame-return" pathLength="1" d="M451.59 131.38H822.6V444.56H451.59" />
     </g>
+    {/* The small marker on the curve, next to the title. */}
+    <ellipse cx="334.81" cy="189.38" rx="7.16" ry="8.37" fill="var(--color-accent-red)" stroke="rgba(255,255,255,0.9)" strokeWidth="1" />
   </svg>
 );
