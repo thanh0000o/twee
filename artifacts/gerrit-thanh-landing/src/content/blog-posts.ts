@@ -57,6 +57,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateLabel: '18 December 2026, 13:05 CET',
     author: 'Thành Lambeets',
     body: [
+      ["Hi. It's been almost a month since my last update here, so here's what I've been up to."],
       [
         "I'm building Sleeves, a small add-on for digging through records on Vinted. On Vinted you have to type in every artist yourself, and you can't search inside a seller's closet, which gets hard when someone has around 2,000 items. Sleeves adds a little window to Vinted that does both. It reads the records on your screen, compares them with your Discogs and gives each one a colour: something from your wantlist, another record by an artist you already own, a label you often buy, or just something that fits your taste. It also tells you why.",
       ],
