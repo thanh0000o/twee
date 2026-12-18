@@ -58,17 +58,22 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Thành Lambeets',
     body: [
       [
-        "I'm building Sleeves, a small add-on for digging through records on Vinted. On Vinted you have to type in every artist yourself, and you can't search inside a seller's closet, which gets hard when someone has around 2,000 items. Sleeves adds a little window to the page that does both. It reads the records on your screen, compares them with your Discogs and gives each one a colour: something from your wantlist, another record by an artist you already own, a label you often buy, or just something that fits your taste. It also tells you why.",
+        "I'm building Sleeves, a small add-on for digging through records on Vinted. On Vinted you have to type in every artist yourself, and you can't search inside a seller's closet, which gets hard when someone has around 2,000 items. Sleeves adds a little window to Vinted that does both. It reads the records on your screen, compares them with your Discogs and gives each one a colour: something from your wantlist, another record by an artist you already own, a label you often buy, or just something that fits your taste. It also tells you why.",
       ],
       [
-        "It can work through your wantlist for you, one name at a time, and it keeps track of the sellers who have the most of what you're looking for, so you can put a bundle together from one closet. It's still in development, but the code is already on ",
+        "It can also work through your wantlist for you, one name at a time. And it keeps track of the sellers who have the most of what you're looking for, so you can put a bundle together from one closet. It's still in development, but the code is already on ",
         ext('GitHub', 'https://github.com/thanh0000o/sleeves'),
         '. More about it later on the ',
         { text: 'works', href: '/works?from=blog-links', kind: 'works' },
         ' page.',
       ],
-      ["I'm still working on Kern too, and something made in TouchDesigner is coming soon. First the holidays though. I still have to find presents."],
-      ["I'm also redoing the works page, and there are still a lot of small things to finish on the rest of the site."],
+      [
+        "I'm still working on Kern too. There's more coming soon, but you can already get a first look on the ",
+        { text: 'works page', href: '/works/kern?from=blog-links', kind: 'works' },
+        '.',
+      ],
+      ["Something made in TouchDesigner is on its way as well. First the holidays though, because I still have to find presents."],
+      ["The works page is getting a redo too, and there are still a lot of small things to finish on the rest of the site."],
     ],
   },
   {
