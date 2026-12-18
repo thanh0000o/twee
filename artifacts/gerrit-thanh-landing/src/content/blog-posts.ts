@@ -50,6 +50,23 @@ const SRC = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'sleeves-kern-and-presents',
+    title: 'sleeves, kern and presents',
+    category: 'site-update',
+    dateTime: '2026-12-18T13:05:00+01:00',
+    dateLabel: '18 December 2026, 13:05 CET',
+    author: 'Thành Lambeets',
+    body: [
+      [
+        "I'm building Sleeves, a small tool for digging through records on Vinted. Some sellers have around 2,000 items, so it lets you search a seller's page for names, like Ctrl+F. I'm also linking it to my Discogs, so it knows what I like and points out records I might scroll past, with a link to their Discogs page. More about it later on the ",
+        { text: 'works', href: '/works?from=blog-links', kind: 'works' },
+        ' page.',
+      ],
+      ["I'm still working on Kern too, and something made in TouchDesigner is coming soon. First the holidays though. I still have to find presents."],
+      ["I'm also redoing the works page. It's about half done, and there's still a lot to do."],
+    ],
+  },
+  {
     slug: 'the-side-job',
     title: 'the side job',
     category: 'opinion',
