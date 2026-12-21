@@ -71,16 +71,27 @@ main.ed.ed-kern .kern-overview {
 }
 main.ed.ed-kern .kern-overview .ed-stage { aspect-ratio: 4819 / 2775; background: #F3F3F0; }
 
-main.ed.ed-kern .kern-brief {
+main.ed.ed-kern .kern-demo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   width: calc(100% - 12px);
   margin: calc(var(--ed-fs) * 1.4) auto 0;
 }
-main.ed.ed-kern .kern-brief .ed-stage { aspect-ratio: 842 / 596; }
+main.ed.ed-kern .kern-demo-main { grid-column: 1 / -1; }
+main.ed.ed-kern .kern-demo .ed-stage { aspect-ratio: auto; background: #F9F7F2; }
+main.ed.ed-kern .work-video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
 
 @media (max-width: 1000px) {
   main.ed.ed-kern .kern-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   main.ed.ed-kern .kern-heading .ed-col { grid-column: auto; }
+  main.ed.ed-kern .kern-demo { grid-template-columns: 1fr; }
   main.ed.ed-kern .kern-combos { gap: 22px 12px; }
 }
