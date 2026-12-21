@@ -35,6 +35,16 @@ export const works: Work[] = [
     context: "Own project, the very beginning",
   },
   {
+    title: 'Kern Reader — Vacancy Reader',
+    accent: '#5B8C5A',
+    cover: { file: 'kern-reader-cover.svg', alt: 'White Kern Reader cover with a black title and a small glossy green sphere' },
+    href: '/works/kern-reader',
+    year: '2026',
+    kind: 'Web',
+    preview: 'kern-reader/kern-reader-logo-small.webp',
+    context: "Part of Kern, in development",
+  },
+  {
     title: 'My Job-Search Agent — AI Agents',
     accent: '#176ec0',
     cover: { file: 'vacature-agent-cover.svg', alt: 'White My Job-Search Agent cover with a black title and a small glossy blue sphere' },
