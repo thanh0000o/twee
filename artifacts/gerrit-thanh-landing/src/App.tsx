@@ -12,6 +12,7 @@ import { Visualisations } from '@/pages/visualisations';
 import { Artwork } from '@/pages/artwork';
 import { About } from '@/pages/about';
 import { Works } from '@/pages/works';
+import { Sleeves } from '@/pages/sleeves';
 import { MakeItWork } from '@/pages/make-it-work';
 import { DroneStrategie } from '@/pages/drone-strategie';
 import { FlexDelivery } from '@/pages/flex-delivery';
@@ -52,6 +53,7 @@ function Router() {
         <Route path="/works/kern" component={Kern} />
         <Route path="/works/vacature-agent" component={VacatureAgent} />
         <Route path="/works/music-agent" component={MusicAgent} />
+        <Route path="/works/sleeves" component={Sleeves} />
         <Route path="/works" component={Works} />
         <Route path="/visualisations" component={Visualisations} />
         <Route path="/about" component={About} />

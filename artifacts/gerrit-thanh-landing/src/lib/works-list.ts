@@ -15,6 +15,16 @@ export type Work = {
 // Each work's carousel dot matches its cover accent; every work uses a unique colour.
 export const works: Work[] = [
   {
+    title: 'Sleeves — Vinted and Discogs Tool',
+    accent: '#E84393',
+    cover: { file: 'sleeves-cover.svg', alt: 'White Sleeves cover with a black title and a small glossy pink sphere' },
+    href: '/works/sleeves',
+    year: '2026',
+    kind: 'Web',
+    preview: 'sleeves/this-page.webp',
+    context: "Personal project, in testing",
+  },
+  {
     title: 'Kern — Platform for Job Seekers',
     accent: '#F4705F',
     cover: { file: 'kern-cover.svg', alt: 'White Kern cover with a black title and a small glossy coral sphere' },
