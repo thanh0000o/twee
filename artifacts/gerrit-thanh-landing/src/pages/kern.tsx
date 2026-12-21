@@ -36,20 +36,20 @@ const combinations = [
 const demos = [
   {
     file: 'kern-chat-en-feiten',
-    ratio: '1160 / 440',
+    ratio: '2320 / 880',
     caption: 'The demo chat and the facts, as they play on the start page',
     label: 'Demo film: the Kern start page shows a short chat with the coach on the left and facts about looking for work on the right',
     main: true,
   },
   {
     file: 'kern-aankomst',
-    ratio: '1280 / 800',
+    ratio: '1600 / 1000',
     caption: 'Arriving on the start page',
     label: 'Demo film: the Kern start page opens with the title, the button to the test version and a crayon drawing of green hills with a coral sun',
   },
   {
     file: 'kern-overgang',
-    ratio: '1280 / 800',
+    ratio: '1600 / 1000',
     caption: 'To the test version: the sun rises and the hills sink',
     label: 'Demo film: after a click on the button the coral sun rises to the top, the hills sink and the coach of the test version appears in front',
   },
