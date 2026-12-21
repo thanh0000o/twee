@@ -1,0 +1,3 @@
+/* Kern Reader work page. Builds on editorial.css. */
+main.ed.ed-kern-reader .ed-logo { max-width: calc(180 * var(--ui-px)); }
+main.ed.ed-kern-reader .ed-logo img { display: block; width: 100%; height: auto; }
