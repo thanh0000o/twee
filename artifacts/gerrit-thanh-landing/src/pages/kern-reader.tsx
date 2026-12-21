@@ -5,7 +5,6 @@ import { useSavedPalette } from '../hooks/use-saved-palette';
 import { workAssetUrl } from '../lib/works';
 import './vacature-agent.css';
 import '../styles/editorial.css';
-import './kern-reader.css';
 
 const TITLE = 'Kern Reader | Thành Lambeets';
 const GITHUB = 'https://github.com/thanh0000o/kern-reader';
@@ -47,11 +46,6 @@ export const KernReader: FC = () => {
 
       <div className="ed-cols">
         <article className="ed-col">
-          <div className="ed-logo">
-            <WorkImagePreview src={workAssetUrl('kern-reader/kern-reader-logo.webp')} alt={LOGO_ALT} label="Open the Kern Reader logo at full size">
-              <img src={workAssetUrl('kern-reader/kern-reader-logo-small.webp')} alt={LOGO_ALT} width={220} height={220} />
-            </WorkImagePreview>
-          </div>
           <h2>Kern Reader</h2>
           <p>
             Kern Reader is the part of <a className="ed-resume-link" href="/works/kern">Kern</a> that
@@ -92,34 +86,42 @@ export const KernReader: FC = () => {
           </section>
         </section>
 
-        <section className="ed-col" aria-label="Boundaries">
-          <h3>Deliberate boundaries</h3>
+        <section className="ed-col" aria-label="Where it stands">
+          <h3>Where it stands</h3>
           <p>
-            It follows each website's robots.txt, reads one page at a time and does not
-            work around sites that block it. When a site cannot be read, Kern tells the
-            job seeker to take a look at that company themselves. It never reads LinkedIn.
+            The first test runs in December 2026 went through 426 employers and kept 469
+            open vacancies. Kern Reader is not connected to Kern yet.
           </p>
-          <section aria-label="Where it stands">
-            <h3>Where it stands</h3>
+          <section aria-label="What comes next">
+            <h3>What comes next</h3>
             <p>
-              The first test runs in December 2026 went through 426 employers and kept 469
-              open vacancies. Kern Reader is not connected to Kern yet.
+              Kern should pick the jobs that fit each person, based on what they tell the
+              coach. Someone who wants to work in pharma then gets a different list from
+              someone who wants to work in a hotel. Kern Reader will also work together
+              with vacancy APIs, such as the one from VDAB, for the many smaller employers
+              it does not know yet.
+            </p>
+          </section>
+          <section aria-label="Boundaries">
+            <h3>Deliberate boundaries</h3>
+            <p>
+              It follows each website's robots.txt and does not work around sites that
+              block it. When a site cannot be read, Kern tells the job seeker to look at
+              that company themselves. It never reads LinkedIn.
             </p>
           </section>
         </section>
 
-        <section className="ed-col" aria-label="What comes next">
-          <h3>What comes next</h3>
+        <section className="ed-col" aria-label="Kern Reader logo">
+          <div className="ed-logo">
+            <div className="ed-stage">
+              <WorkImagePreview src={workAssetUrl('kern-reader/kern-reader-logo.webp')} alt={LOGO_ALT} label="Open the Kern Reader logo at full size">
+                <img src={workAssetUrl('kern-reader/kern-reader-logo.webp')} alt={LOGO_ALT} width={440} height={440} />
+              </WorkImagePreview>
+            </div>
+          </div>
           <p>
-            The coach in Kern gets to know each person: their CV, interests and region.
-            With that, Kern should pick the jobs that fit them, so someone who wants to
-            work in pharma gets a different list from someone who wants to work in a hotel.
-          </p>
-          <p>
-            Kern Reader will also work together with vacancy APIs, such as the one from
-            VDAB. Employers' own websites show jobs that may be missing on the big job
-            sites, and the APIs fill in the many smaller employers Kern Reader does not
-            know yet.
+            A coral sun over green hills, drawn in crayon.
           </p>
         </section>
       </div>
