@@ -1,7 +1,7 @@
 import { useEffect, type FC } from 'react';
 import { WorkReturnNavigation } from '../components/work-return-navigation';
 import { WorkImagePreview } from '../components/work-image-preview';
-import { EditorialFigure } from '../components/editorial-figure';
+import { WorkVideo } from '../components/work-video';
 import { useSavedPalette } from '../hooks/use-saved-palette';
 import { workAssetUrl } from '../lib/works';
 import '../styles/editorial.css';
@@ -33,27 +33,27 @@ const combinations = [
   { file: 'kern/brand/kern-icoon-creme.svg', bg: '#FFFFFF', caption: 'App icon, sand', alt: 'Sand rounded app icon with a green K and a coral dot', mark: true },
 ];
 
-const briefPages = [
-  'Cover',
-  'The idea',
-  'Icons',
-  'Logo',
-  'Symbol',
-  'Colours',
-  'Type',
-  'Interface',
-  'Tone of voice',
-  'Light and dark',
-  'Back cover',
-].map((caption, i) => {
-  const n = String(i + 1).padStart(2, '0');
-  return {
-    file: `kern/brief/page-${n}.webp`,
-    previewFile: `kern/brief/page-${n}-small.webp`,
-    caption,
-    alt: `Kern design brief, page ${i + 1}: ${caption.toLowerCase()}`,
-  };
-});
+const demos = [
+  {
+    file: 'kern-chat-en-feiten',
+    ratio: '2320 / 880',
+    caption: 'The demo chat and the facts, as they play on the start page',
+    label: 'Demo film: the Kern start page shows a short chat with the coach on the left and facts about looking for work on the right',
+    main: true,
+  },
+  {
+    file: 'kern-aankomst',
+    ratio: '1600 / 1000',
+    caption: 'Arriving on the start page',
+    label: 'Demo film: the Kern start page opens with the title, the button to the test version and a crayon drawing of green hills with a coral sun',
+  },
+  {
+    file: 'kern-overgang',
+    ratio: '1600 / 1000',
+    caption: 'To the test version: the sun rises and the hills sink',
+    label: 'Demo film: after a click on the button the coral sun rises to the top, the hills sink and the coach of the test version appears in front',
+  },
+];
 
 export const Kern: FC = () => {
   const palette = useSavedPalette();
@@ -118,14 +118,19 @@ export const Kern: FC = () => {
           </p>
           <p>
             I still have a lot of work ahead. What you see on this page is what
-            already exists: a coach in testing, a logo, a colour system and a first
-            design brief.
+            already exists: a test version with a start page and a coach, a logo,
+            a colour system and a first design brief.
           </p>
           <section aria-label="Design version 1">
             <h3>Design version 1</h3>
             <p>
               The design is a first version too, and I am not there yet. It will
-              change once other people start using Kern.
+              change once other people start using Kern. The first design brief,
+              eleven pages in Dutch, is{' '}
+              <a className="ed-resume-link" href={workAssetUrl('kern/kern-design-brief.pdf')} target="_blank" rel="noreferrer">
+                available as a PDF
+              </a>
+              .
             </p>
           </section>
         </section>
@@ -161,6 +166,33 @@ export const Kern: FC = () => {
       </div>
 
       <div className="ed-cols kern-heading">
+        <section className="ed-col" aria-label="About the demo">
+          <h3>The test version, in motion</h3>
+          <p>
+            Recorded from the test version in December 2026. The start page shows
+            Kern through a short demo chat, next to facts about looking for work.
+            One button leads to the coach: the sun rises, the hills sink and the
+            app comes up in front.
+          </p>
+        </section>
+      </div>
+      <section className="ed-gallery kern-demo" aria-label="Kern demo films">
+        {demos.map((d) => (
+          <figure key={d.file} className={`ed-fig${d.main ? ' kern-demo-main' : ''}`}>
+            <div className="ed-stage">
+              <WorkVideo
+                src={workAssetUrl(`kern/demo/${d.file}.mp4`)}
+                poster={workAssetUrl(`kern/demo/${d.file}-poster.webp`)}
+                label={d.label}
+                ratio={d.ratio}
+              />
+            </div>
+            <figcaption>{d.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
+
+      <div className="ed-cols kern-heading">
         <section className="ed-col" aria-label="About the colour combinations">
           <h3>Colour combinations</h3>
           <p>Every version of the logo, the symbol and the app icon that the brief allows.</p>
@@ -177,24 +209,6 @@ export const Kern: FC = () => {
               {c.caption}
             </figcaption>
           </figure>
-        ))}
-      </section>
-
-      <div className="ed-cols kern-heading">
-        <section className="ed-col" aria-label="About the design brief">
-          <h3>Design brief, version 1.0</h3>
-          <p>
-            December 2026, eleven pages, in Dutch.{' '}
-            <a className="ed-resume-link" href={workAssetUrl('kern/kern-design-brief.pdf')} target="_blank" rel="noreferrer">
-              Open the full brief as a PDF
-            </a>
-            .
-          </p>
-        </section>
-      </div>
-      <section className="ed-gallery kern-brief" aria-label="Kern design brief pages">
-        {briefPages.map((p, i) => (
-          <EditorialFigure key={p.file} file={p.file} previewFile={p.previewFile} alt={p.alt} caption={p.caption} eager={i < 2} />
         ))}
       </section>
 
