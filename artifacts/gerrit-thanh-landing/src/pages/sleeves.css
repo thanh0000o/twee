@@ -1,0 +1,5 @@
+/* Three small screenshots side by side, left-aligned like the other works. */
+main.ed .ed-gallery.sleeves-shots { grid-template-columns: repeat(3, minmax(0, 220px)); justify-content: start; gap: 24px 28px; }
+@media (max-width: 640px) {
+  main.ed .ed-gallery.sleeves-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+}

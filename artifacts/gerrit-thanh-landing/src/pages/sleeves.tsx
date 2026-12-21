@@ -3,21 +3,22 @@ import { WorkReturnNavigation } from '../components/work-return-navigation';
 import { EditorialFigure } from '../components/editorial-figure';
 import { useSavedPalette } from '../hooks/use-saved-palette';
 import '../styles/editorial.css';
+import './sleeves.css';
 
 const screenshots = [
   {
     file: 'sleeves/this-page.webp',
-    caption: 'This page: tips with the reason',
+    caption: 'This page',
     alt: 'Sleeves window on a Vinted closet, with a search field, coloured filters and records that match a Discogs wantlist',
   },
   {
     file: 'sleeves/wantlist.webp',
-    caption: 'Wantlist: one click per search',
+    caption: 'Wantlist',
     alt: 'Sleeves wantlist tab with a big search button, a progress bar and lists of artists, labels and styles',
   },
   {
     file: 'sleeves/sellers.webp',
-    caption: 'Sellers: who has most of your likes',
+    caption: 'Sellers',
     alt: 'Sleeves sellers tab ranking two made-up sellers by how many liked records they have, with a Make bundle button',
   },
 ];
@@ -65,6 +66,9 @@ export const Sleeves: FC = () => {
             like Ctrl+F for a seller's page, linked to my Discogs, so it knows what I like and
             points out records I would otherwise scroll past.
           </p>
+          <div className="ed-links">
+            <a href="https://github.com/thanh0000o/sleeves" target="_blank" rel="noopener noreferrer">{'{view on GitHub}'}</a>
+          </div>
         </article>
 
         <section className="ed-col" aria-label="What it does">
@@ -84,7 +88,7 @@ export const Sleeves: FC = () => {
             I designed and tested it with Claude, step by step, from a search field to the
             seller ranking. I made it for myself and a friend, so it speaks English, Dutch,
             German and French, and new users start with one simple screen. It runs as a userscript
-            in Tampermonkey, and the code is <a href="https://github.com/thanh0000o/sleeves" target="_blank" rel="noopener noreferrer">on GitHub</a>.
+            in Tampermonkey.
           </p>
         </section>
 
@@ -99,7 +103,7 @@ export const Sleeves: FC = () => {
         </section>
       </div>
 
-      <section className="ed-gallery ed-gallery--free" aria-label="Sleeves screenshots, with made-up sellers">
+      <section className="ed-gallery ed-gallery--free sleeves-shots" aria-label="Sleeves screenshots, with made-up sellers">
         {screenshots.map((image, index) => (
           <EditorialFigure key={image.file} file={image.file} alt={image.alt} caption={image.caption} eager={index === 0} />
         ))}
