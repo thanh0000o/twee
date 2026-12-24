@@ -58,7 +58,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateLabel: '24 December 2026, 17:09 CET',
     author: 'Thành Lambeets',
     body: [
-      ['happy holidays ', { src: '/guestbook-smileys/retro-christmas-tree.png', alt: 'christmas tree', kind: 'emoji' }],
+      ['Happy Holidays! ', { src: '/guestbook-smileys/retro-christmas-tree.png', alt: 'christmas tree', kind: 'emoji' }],
     ],
   },
   {
