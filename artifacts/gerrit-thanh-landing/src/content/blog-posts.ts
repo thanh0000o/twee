@@ -2,7 +2,8 @@ export type PostLinkKind = 'guestbook' | 'works' | 'artwork' | 'visualisations' 
 export type PostSegment =
   | string
   | { text: string; href: string; kind: PostLinkKind }
-  | { text: string; kind: 'emphasis' };
+  | { text: string; kind: 'emphasis' }
+  | { src: string; alt: string; kind: 'emoji' };
 export type PostParagraph = PostSegment[];
 export type PostHeading = { heading: string };
 export type PostBlock = PostParagraph | PostHeading;
@@ -57,7 +58,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateLabel: '24 December 2026, 17:09 CET',
     author: 'Thành Lambeets',
     body: [
-      ["Happy holidays! I hope you get some rest and spend good time with the people you love. Merry Christmas, and see you in 2027."],
+      ['happy holidays ', { src: '/guestbook-smileys/retro-christmas-tree.png', alt: 'christmas tree', kind: 'emoji' }],
     ],
   },
   {

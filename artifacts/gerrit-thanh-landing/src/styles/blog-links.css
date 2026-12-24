@@ -636,3 +636,13 @@ main.ed .blog-topic-filter .blog-lang-option[aria-pressed="true"] {
   filter: var(--blog-link-filter);
   text-shadow: 0 0 6px color-mix(in srgb, var(--blog-link-color) 45%, transparent);
 }
+
+/* Guestbook smileys used inside a post, same size as in the guestbook. */
+:root body main.ed img.blog-post-emoji {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin: 0 2px;
+  object-fit: contain;
+  vertical-align: -6px;
+}

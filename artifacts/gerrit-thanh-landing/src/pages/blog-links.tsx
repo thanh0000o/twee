@@ -59,6 +59,7 @@ const Paragraph: FC<{ p: PostParagraph }> = ({ p }) => (
     {p.map((s, i) => {
       if (typeof s === 'string') return s;
       if (s.kind === 'emphasis') return <em key={i}>{s.text}</em>;
+      if (s.kind === 'emoji') return <img key={i} src={s.src} alt={s.alt} className="blog-post-emoji" />;
       if (s.kind === 'external') {
         return <a key={i} href={s.href} className="home-nav-link home-nav-link-blog-links" target="_blank" rel="noopener noreferrer">{s.text}</a>;
       }
