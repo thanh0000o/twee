@@ -50,6 +50,17 @@ const SRC = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'happy-holidays-2026',
+    title: 'happy holidays',
+    category: 'site-update',
+    dateTime: '2026-12-24T17:09:00+01:00',
+    dateLabel: '24 December 2026, 17:09 CET',
+    author: 'Thành Lambeets',
+    body: [
+      ["Happy holidays! I hope you get some rest and spend good time with the people you love. Merry Christmas, and see you in 2027."],
+    ],
+  },
+  {
     slug: 'sleeves-kern-and-presents',
     title: 'sleeves, kern and presents',
     category: 'site-update',
