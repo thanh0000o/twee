@@ -83,10 +83,9 @@ export const PostReactions: FC<{ slug: string }> = ({ slug }) => {
             </button>
           );
         })}
-        <button ref={addRef} type="button" className="blog-reaction blog-reaction-add" title="add a reaction"
-          aria-label="Add a reaction" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <img src={guestbookSmileyUrl('gloss-hopeful')} alt="" />
-          <span>+</span>
+        <button ref={addRef} type="button" className="blog-react" aria-expanded={open}
+          onClick={() => setOpen(!open)}>
+          react
         </button>
       </div>
       {open && (

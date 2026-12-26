@@ -647,53 +647,38 @@ main.ed .blog-topic-filter .blog-lang-option[aria-pressed="true"] {
   vertical-align: -6px;
 }
 
-/* Smiley reactions under a post: small raised keys, pressed in when it is your own. */
+/* Smiley reactions under a post: loose smileys with a count, then a quiet {react}. */
 main.ed .blog-reactions { margin-top: calc(12 * var(--ui-px)); }
-main.ed .blog-reactions-row { display: flex; flex-wrap: wrap; gap: 4px; }
+main.ed .blog-reactions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 main.ed .blog-reactions-row[aria-busy="true"] { opacity: .6; }
-main.ed .blog-reaction {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 7px 0 4px;
-  border: 1px solid;
-  border-color: #fff #9a9a9a #9a9a9a #fff;
-  background: #ececec;
-  color: #333;
+main.ed .blog-reactions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ed-mute);
+  font-size: var(--ed-fs);
   cursor: pointer;
 }
-main.ed .blog-reaction span { font: 12px/1 Tahoma, Verdana, sans-serif; }
-main.ed .blog-reactions img { width: 20px; height: 20px; object-fit: contain; }
-main.ed .blog-reaction:hover { background: #fff; }
-main.ed .blog-reaction[aria-pressed="true"] {
-  border-color: #6b93c4 #b9d3ef #b9d3ef #6b93c4;
-  background: #dcebfb;
-  color: #0b4a91;
+main.ed .blog-reactions img { width: 22px; height: 22px; object-fit: contain; transition: transform 150ms ease-out; }
+main.ed .blog-reactions button:is(:hover, :focus-visible) img { transform: scale(1.2); }
+main.ed .blog-reaction { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; }
+main.ed .blog-reaction[aria-pressed="true"] span {
+  color: var(--blog-link-color);
+  filter: var(--blog-link-filter);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-main.ed .blog-reaction-add:not(:hover, :focus-visible, [aria-expanded="true"]) img { filter: grayscale(1); opacity: .6; }
+main.ed .blog-react { min-height: 24px; }
+main.ed .blog-react::before { content: '{'; }
+main.ed .blog-react::after { content: '}'; }
+main.ed .blog-react:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--ed-ink); }
 main.ed .blog-reaction-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, 32px);
-  gap: 2px;
-  max-width: 420px;
-  margin-top: 4px;
-  padding: 4px;
-  border: 1px solid;
-  border-color: #fff #9a9a9a #9a9a9a #fff;
-  background: #d7dbde;
+  max-width: 384px;
+  margin-top: 6px;
 }
-main.ed .blog-reaction-picker button {
-  display: grid;
-  place-items: center;
-  height: 32px;
-  padding: 0;
-  border: 1px solid transparent;
-  background: none;
-  cursor: pointer;
-}
-main.ed .blog-reaction-picker img { width: 24px; height: 24px; }
-main.ed .blog-reaction-picker button:hover { background: rgba(255, 255, 255, .6); }
-main.ed .blog-reaction-picker button[aria-pressed="true"] { border-color: #6b93c4; background: #dcebfb; }
-main.ed .blog-reactions button:focus-visible { outline: 2px solid #176ec0; outline-offset: 1px; }
+main.ed .blog-reaction-picker button { display: grid; place-items: center; height: 32px; }
+main.ed .blog-reaction-picker button[aria-pressed="true"] { box-shadow: inset 0 -1px var(--ed-ink); }
+main.ed .blog-reactions button:focus-visible { outline: 1px dotted var(--ed-ink); outline-offset: 2px; }
 main.ed .blog-reaction-error { margin: 5px 0 0; color: #a01818; }
