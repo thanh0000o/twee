@@ -6,6 +6,7 @@ import { getPaletteLinkColor } from '../palette';
 import { BlogFavourites } from '../components/blog-favourites';
 import { RecentlyAddedMusic } from '../components/recently-added-music';
 import { GuestbookChat } from '../components/guestbook-chat';
+import { PostReactions } from '../components/post-reactions';
 import { VisitorCount } from '../components/visitor-count';
 import { sortedPosts, POST_TOPICS, type BlogPost, type PostBlock, type PostParagraph, type PostTopic } from '../content/blog-posts';
 import '../styles/editorial.css';
@@ -290,6 +291,7 @@ const BlogPosts: FC<{ posts: BlogPost[] }> = ({ posts }) => {
             ))}
           </ul>
         )}
+        {!blurred && <PostReactions slug={post.slug} />}
       </article>
     );
   });

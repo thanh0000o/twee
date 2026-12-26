@@ -25,6 +25,8 @@ import type {
   GuestbookEntryInput,
   HealthStatus,
   MusicCollection,
+  ReactionCount,
+  ReactionInput,
   VisitorCount,
   VisitorInput
 } from './api.schemas';
@@ -512,5 +514,153 @@ export const useCreateGuestbookEntry = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getCreateGuestbookEntryMutationOptions(options));
+    }
+
+export const getListReactionsUrl = () => {
+
+
+
+
+  return `/api/reactions`
+}
+
+/**
+ * @summary Count the smiley reactions per blog post
+ */
+export const listReactions = async ( options?: Parameters<typeof customFetch>[1]): Promise<ReactionCount[]> => {
+
+  return customFetch<ReactionCount[]>(getListReactionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListReactionsQueryKey = () => {
+    return [
+    `/api/reactions`
+    ] as const;
+    }
+
+
+export const getListReactionsQueryOptions = <TData = Awaited<ReturnType<typeof listReactions>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listReactions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListReactionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listReactions>>> = ({ signal }) => listReactions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listReactions>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListReactionsQueryResult = NonNullable<Awaited<ReturnType<typeof listReactions>>>
+export type ListReactionsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Count the smiley reactions per blog post
+ */
+
+export function useListReactions<TData = Awaited<ReturnType<typeof listReactions>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listReactions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListReactionsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSetReactionUrl = () => {
+
+
+
+
+  return `/api/reactions`
+}
+
+/**
+ * @summary Add or remove one browser's smiley on a blog post
+ */
+export const setReaction = async (reactionInput: ReactionInput, options?: Parameters<typeof customFetch>[1]): Promise<ReactionCount[]> => {
+
+  return customFetch<ReactionCount[]>(getSetReactionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(reactionInput)
+  }
+);}
+
+
+
+
+
+export const getSetReactionMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setReaction>>, TError,{data: BodyType<ReactionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setReaction>>, TError,{data: BodyType<ReactionInput>}, TContext> => {
+
+const mutationKey = ['setReaction'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setReaction>>, {data: BodyType<ReactionInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  setReaction(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetReactionMutationResult = NonNullable<Awaited<ReturnType<typeof setReaction>>>
+    export type SetReactionMutationBody = BodyType<ReactionInput>
+    export type SetReactionMutationError = ErrorType<void>
+
+    /**
+ * @summary Add or remove one browser's smiley on a blog post
+ */
+export const useSetReaction = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setReaction>>, TError,{data: BodyType<ReactionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof setReaction>>,
+        TError,
+        {data: BodyType<ReactionInput>},
+        TContext
+      > => {
+      return useMutation(getSetReactionMutationOptions(options));
     }
 

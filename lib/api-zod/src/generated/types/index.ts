@@ -14,5 +14,7 @@ export * from './guestbookEntryInput';
 export * from './healthStatus';
 export * from './musicCollection';
 export * from './musicRecord';
+export * from './reactionCount';
+export * from './reactionInput';
 export * from './visitorCount';
 export * from './visitorInput';

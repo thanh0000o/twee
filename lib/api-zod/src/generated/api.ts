@@ -126,3 +126,41 @@ export const CreateGuestbookEntryResponse = zod.object({
 })
 
 
+/**
+ * @summary Count the smiley reactions per blog post
+ */
+
+
+
+export const ListReactionsResponseItem = zod.object({
+  "postSlug": zod.string(),
+  "smileyId": zod.string(),
+  "count": zod.number().int().min(1)
+})
+export const ListReactionsResponse = zod.array(ListReactionsResponseItem)
+
+
+/**
+ * @summary Add or remove one browser's smiley on a blog post
+ */
+export const setReactionBodyPostSlugRegExp = new RegExp('^[a-z0-9-]{1,100}$');
+
+
+export const SetReactionBody = zod.object({
+  "postSlug": zod.string().regex(setReactionBodyPostSlugRegExp),
+  "smileyId": zod.string(),
+  "visitorId": zod.string().uuid(),
+  "active": zod.boolean().describe('true adds the reaction, false removes it')
+})
+
+
+
+
+export const SetReactionResponseItem = zod.object({
+  "postSlug": zod.string(),
+  "smileyId": zod.string(),
+  "count": zod.number().int().min(1)
+})
+export const SetReactionResponse = zod.array(SetReactionResponseItem)
+
+

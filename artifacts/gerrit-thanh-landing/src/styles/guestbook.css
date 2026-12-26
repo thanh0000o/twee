@@ -528,3 +528,17 @@
   color: #6c7680;
   font: 10px Tahoma, sans-serif;
 }
+
+/* A name comes first: the empty name field blinks until the visitor clicks it. */
+:root body .gb-page .gb-name-row input:placeholder-shown:not(:focus) {
+  border-color: #d08a00;
+  background: #fff1a6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root body .gb-page .gb-name-row input:placeholder-shown:not(:focus) {
+    animation: gb-name-blink 1.4s ease-in-out infinite;
+  }
+}
+@keyframes gb-name-blink {
+  50% { border-color: #82939d; background: #fff; }
+}

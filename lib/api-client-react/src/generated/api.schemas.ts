@@ -5,6 +5,22 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface ReactionCount {
+  postSlug: string;
+  smileyId: string;
+  /** @minimum 1 */
+  count: number;
+}
+
+export interface ReactionInput {
+  /** @pattern ^[a-z0-9-]{1,100}$ */
+  postSlug: string;
+  smileyId: string;
+  visitorId: string;
+  /** true adds the reaction, false removes it */
+  active: boolean;
+}
+
 export interface MusicRecord {
   id: number;
   title: string;

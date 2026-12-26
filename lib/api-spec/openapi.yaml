@@ -14,6 +14,8 @@ tags:
     description: Guestbook messages
   - name: visitors
     description: Anonymous unique-browser count
+  - name: reactions
+    description: Smiley reactions on blog posts
 paths:
   /music/collection:
     get:
@@ -136,8 +138,69 @@ paths:
                 $ref: "#/components/schemas/GuestbookEntry"
         "400":
           description: Invalid guestbook entry
+  /reactions:
+    get:
+      operationId: listReactions
+      tags: [reactions]
+      summary: Count the smiley reactions per blog post
+      responses:
+        "200":
+          description: Reaction totals, oldest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReactionCount"
+    post:
+      operationId: setReaction
+      tags: [reactions]
+      summary: Add or remove one browser's smiley on a blog post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReactionInput"
+      responses:
+        "200":
+          description: Updated reaction totals, oldest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ReactionCount"
+        "400":
+          description: Invalid reaction
 components:
   schemas:
+    ReactionCount:
+      type: object
+      required: [postSlug, smileyId, count]
+      properties:
+        postSlug:
+          type: string
+        smileyId:
+          type: string
+        count:
+          type: integer
+          minimum: 1
+    ReactionInput:
+      type: object
+      required: [postSlug, smileyId, visitorId, active]
+      properties:
+        postSlug:
+          type: string
+          pattern: "^[a-z0-9-]{1,100}$"
+        smileyId:
+          type: string
+        visitorId:
+          type: string
+          format: uuid
+        active:
+          type: boolean
+          description: true adds the reaction, false removes it
     MusicCollection:
       type: object
       required: [total, page, pages, collectionUrl, records]

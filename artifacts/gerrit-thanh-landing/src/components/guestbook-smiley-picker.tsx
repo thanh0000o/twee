@@ -18,7 +18,7 @@ const COLOUR_ORDER = [
   'retro-candle',
 ];
 const smileysById = new Map(GUESTBOOK_SMILEYS.map((smiley) => [smiley.id, smiley]));
-const PICKER_SMILEYS = COLOUR_ORDER.flatMap((id) => {
+export const PICKER_SMILEYS = COLOUR_ORDER.flatMap((id) => {
   const smiley = smileysById.get(id);
   return smiley ? [smiley] : [];
 });

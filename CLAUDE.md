@@ -20,10 +20,10 @@ Werkwijze voor elke wijziging:
   - Blogposts/site-updates: `src/content/blog-posts.ts`. Werken: `src/lib/works*.ts` en `src/pages/works/...`.
   - Statische bestanden (muziek, cv, guestbook-smileys, covers) in `public/`.
   - Tests: `tests/*.test.mjs`, draaien met `node --test` (node:test + assert).
-- `artifacts/api-server/` — Express 5 API (guestbook, bezoekersteller, muziek, health).
+- `artifacts/api-server/` — Express 5 API (guestbook, reacties op blogposts, bezoekersteller, muziek, health).
   - `build-vercel.mjs` bundelt de API naar `gerrit-thanh-landing/api/_server.mjs`; `api/index.mjs` is de Vercel-functie.
 - `artifacts/mockup-sandbox/` — losse sandbox voor UI-mockups, niet deel van de live site.
-- `lib/db` — Drizzle + Postgres (schema: guestbook, visitors). Vereist `DATABASE_URL`.
+- `lib/db` — Drizzle + Postgres (schema: guestbook, visitors, reactions). Vereist `DATABASE_URL`.
 - `lib/api-spec` (OpenAPI + orval) genereert `lib/api-zod` en `lib/api-client-react`.
 - `scripts/` — kleine hulpscripts en tests.
 

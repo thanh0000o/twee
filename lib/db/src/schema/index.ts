@@ -1,4 +1,5 @@
 export * from "./visitors";
+export * from "./reactions";
 // Export your models here. Add one export per file
 // export * from "./posts";
 //
