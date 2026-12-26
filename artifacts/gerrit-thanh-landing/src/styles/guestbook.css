@@ -529,16 +529,20 @@
   font: 10px Tahoma, sans-serif;
 }
 
-/* A name comes first: the empty name field blinks until the visitor clicks it. */
+/* A name comes first: "enter your name" blinks like an old <blink> tag until the visitor clicks it.
+   The input's own colour blinks and the placeholder inherits it: animating ::placeholder itself is unreliable. */
 :root body .gb-page .gb-name-row input:placeholder-shown:not(:focus) {
-  border-color: #d08a00;
-  background: #fff1a6;
+  color: #f00;
+}
+:root body .gb-page .gb-name-row input:placeholder-shown:not(:focus)::placeholder {
+  color: inherit;
+  opacity: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
   :root body .gb-page .gb-name-row input:placeholder-shown:not(:focus) {
-    animation: gb-name-blink 1.4s ease-in-out infinite;
+    animation: gb-name-blink 1.1s step-end infinite;
   }
 }
 @keyframes gb-name-blink {
-  50% { border-color: #82939d; background: #fff; }
+  60%, 100% { color: transparent; }
 }
