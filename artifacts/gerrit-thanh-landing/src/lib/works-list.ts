@@ -15,6 +15,16 @@ export type Work = {
 // Each work's carousel dot matches its cover accent; every work uses a unique colour.
 export const works: Work[] = [
   {
+    title: 'Kneed — 3D Drawing Tool',
+    accent: '#2F2CF2',
+    cover: { file: 'kneed-cover.svg', alt: 'White Kneed cover with a black title and a small glossy cobalt sphere' },
+    href: '/works/kneed',
+    year: '2026',
+    kind: 'Web',
+    preview: 'kneed/editor-small.webp',
+    context: "Personal project, in development",
+  },
+  {
     title: 'Radio Thanh — Online Radio',
     accent: '#4FDB12',
     cover: { file: 'radio-cover.svg', alt: 'White Radio Thanh cover with a black title and a small glossy neon green sphere' },

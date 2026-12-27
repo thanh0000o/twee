@@ -1,0 +1,28 @@
+/* The editor large, six pieces beside it and six below, on one grid of six columns. */
+main.ed .ed-gallery.kneed-shots { --ed-cap: calc(8px + 1.4 * var(--ed-fs)); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+main.ed .kneed-shots .ed-primary { grid-column: 1 / -1; }
+main.ed .kneed-shots .ed-primary .ed-stage { aspect-ratio: 2400 / 1446; }
+main.ed .kneed-shots .ed-fig figcaption { margin-top: 8px; min-height: 0; }
+main.ed .kneed-shots .ed-fig:nth-child(-n + 4):not(.ed-primary) .ed-stage { aspect-ratio: 1; background: #fff; }
+main.ed .kneed-shots .ed-fig:nth-child(4) .ed-stage img { object-fit: cover; }
+
+@media (max-width: 600px) {
+  main.ed .ed-gallery.kneed-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main.ed .kneed-shots .ed-fig:nth-child(4) { grid-column: 1 / -1; }
+}
+
+/* Everything fits on one screen: --c is the width of a small picture, from the room under the
+   text. Its rows are one square and two pictures of 1.444 wide, each with a caption. */
+@media (min-width: 1001px) {
+  main.ed.ed-fit .ed-fit-zone > .kneed-shots {
+    --c: max(96px, min(calc((100cqw - 5 * var(--ed-gap)) / 6), calc((100cqh - 3 * var(--ed-cap) - 2 * var(--ed-gap)) / 2.386)));
+    grid-template-columns: repeat(6, var(--c));
+    gap: var(--ed-gap);
+    width: fit-content;
+    max-width: none;
+    margin: 0 auto;
+  }
+  main.ed.ed-fit .kneed-shots .ed-primary { grid-column: span 3; grid-row: span 2; }
+  main.ed.ed-fit .kneed-shots .ed-primary .ed-stage { aspect-ratio: auto; height: calc(1.6925 * var(--c) + var(--ed-cap) + var(--ed-gap)); }
+  main.ed.ed-fit .kneed-shots .ed-primary .ed-stage img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+}

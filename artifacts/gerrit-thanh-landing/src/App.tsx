@@ -25,6 +25,7 @@ import { DesktopPortfolio } from '@/pages/desktop-portfolio';
 import { FirstPortfolio } from '@/pages/first-portfolio';
 import { MusicAgent } from '@/pages/music-agent';
 import { VacatureAgent } from '@/pages/vacature-agent';
+import { Kneed } from '@/pages/kneed';
 import { Kern } from '@/pages/kern';
 import { KernReader } from '@/pages/kern-reader';
 import {
@@ -53,6 +54,7 @@ function Router() {
         <Route path="/works/allergen-menu-checker" component={AllergenMenuChecker} />
         <Route path="/works/desktop-portfolio" component={DesktopPortfolio} />
         <Route path="/works/first-portfolio" component={FirstPortfolio} />
+        <Route path="/works/kneed" component={Kneed} />
         <Route path="/works/kern" component={Kern} />
         <Route path="/works/kern-reader" component={KernReader} />
         <Route path="/works/vacature-agent" component={VacatureAgent} />
