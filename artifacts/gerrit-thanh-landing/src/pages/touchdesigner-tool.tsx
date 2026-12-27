@@ -17,12 +17,14 @@ const pieces = [
     name: 'ARBO',
     file: 'touchdesigner-tool/arbo.webp',
     alt: 'ARBO: a forest path made of points, lit in red, orange and green against black',
+    how: 'ARBO is a small path in the Arboretum in Tervuren. I filmed it, turned the video into a 3D scan made of points and added lights that flash on the beat.',
   },
   {
     hash: 'red-flower',
     name: 'Red flower',
     file: 'touchdesigner-tool/red-flower.webp',
     alt: 'A glossy dark red flower on a black background',
+    how: 'The red flower started as a photo of a white orchid. The tool turned it into thousands of glossy red points that slowly grow out of the dark.',
   },
 ];
 
@@ -129,6 +131,9 @@ export const TouchDesignerTool: FC = () => {
                 </figcaption>
               </figure>
             ))}
+          </div>
+          <div className="td-how">
+            {pieces.map((piece) => <p key={piece.hash}>{piece.how}</p>)}
           </div>
         </section>
         <section aria-labelledby="td-inside">
