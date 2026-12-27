@@ -24,7 +24,7 @@ const portfolioLinks: FavouriteLink[] = [
     id: 'beanlette',
     label: 'beanlette.net',
     href: 'https://beanlette.net/',
-    description: 'Found on Instagram.',
+    description: 'Portfolio I like.',
   },
   {
     id: 'sergebrison',
