@@ -84,44 +84,21 @@ export const TouchDesignerTool: FC = () => {
 
       <div className="ed-cols">
         <article className="ed-col">
-          <h2>Why I made it</h2>
+          <h2>The idea</h2>
           <p>
-            TouchDesigner is a program for making moving visuals, and it is hard to get into.
-            You open it, see an empty grid and have no idea where to start. I wanted to make
-            something for people who get stuck there, so they can play around on the first day
-            and make the kind of visuals they see in tutorials and reels.
+            TouchDesigner is hard to get into. You see beautiful visuals in tutorials and reels,
+            open the program and end up in front of an empty grid. I'm making a tool that skips
+            that part: you load a photo, move a few sliders and something happens. I'd rather
+            have people play first and learn how it works along the way.
           </p>
         </article>
-
-        <section className="ed-col" aria-label="What it does">
-          <h3>What it does</h3>
-          <p>
-            You load a photo and it falls apart into thousands of points. AI estimates how far
-            away everything is, so a flat picture becomes a scene you can walk into. After that
-            it is all sliders and switches: movement, light, colour, glitch, or letting the image
-            react to music. You don't have to connect anything yourself.
-          </p>
-        </section>
-
-        <section className="ed-col" aria-label="How I made it">
-          <h3>How I made it</h3>
-          <p>
-            I built it with Claude connected to TouchDesigner. I describe what I want, look at
-            the result and keep adjusting until it feels right. By now there are around 350 nodes
-            behind it, the small blocks TouchDesigner works with. They sit in frames with a title,
-            so you can open it up and see what does what.
-          </p>
-        </section>
 
         <section className="ed-col" aria-label="Where it stands">
           <h3>Where it stands</h3>
           <p>
-            It isn't finished, and you can't download it yet. The panel has 31 tabs now, which is
-            a lot if you are just starting. That is why the first one is called Simple and only
-            holds the few knobs you need. I do use it myself:{' '}
+            I'm still working on it. I made{' '}
             <Link className="ed-resume-link" href={pieceHref('arbo')}>ARBO</Link> and the{' '}
-            <Link className="ed-resume-link" href={pieceHref('red-flower')}>red flower</Link> on
-            my artwork page both come out of it.
+            <Link className="ed-resume-link" href={pieceHref('red-flower')}>red flower</Link> with it.
           </p>
         </section>
       </div>
