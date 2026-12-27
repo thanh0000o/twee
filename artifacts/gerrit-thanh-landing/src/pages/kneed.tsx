@@ -56,18 +56,6 @@ const pictures = [
     alt: 'The word FANG in sharp liquid chrome, with an eye in the A and a G that bites and sticks its tongue out',
   },
   {
-    file: 'kneed/tribal.webp',
-    previewFile: 'kneed/tribal-small.webp',
-    caption: 'Tribal, 2D and 3D',
-    alt: 'A tribal ornament: the left half is flat black ink, the right half the same lines in 3D chrome',
-  },
-  {
-    file: 'kneed/monster.webp',
-    previewFile: 'kneed/monster-small.webp',
-    caption: 'Monster',
-    alt: 'A green monster with three eyes, ram horns, tusks, a pierced split tongue and a beard of purple tentacles',
-  },
-  {
     file: 'kneed/island.webp',
     previewFile: 'kneed/island-small.webp',
     caption: 'Scene',
@@ -147,8 +135,8 @@ export const Kneed: FC = () => {
           <h3>What you can make</h3>
           <p>
             Cute monsters and logos are just where I started. You can also draw tribal, write with
-            slime, sculpt a hand, build a monster with three eyes and a beard of tentacles, or make a
-            whole scene. Save it as an image, or take it to Blender or a 3D printer.
+            slime, sculpt a hand, build a much wilder monster or make a whole scene, in 2D or 3D.
+            Save it as an image, or take it to Blender or a 3D printer.
           </p>
         </section>
 
