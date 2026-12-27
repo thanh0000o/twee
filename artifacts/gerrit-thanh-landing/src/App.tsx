@@ -12,6 +12,7 @@ import { Visualisations } from '@/pages/visualisations';
 import { Artwork } from '@/pages/artwork';
 import { About } from '@/pages/about';
 import { Works } from '@/pages/works';
+import { Radio } from '@/pages/radio';
 import { Sleeves } from '@/pages/sleeves';
 import { TouchDesignerTool } from '@/pages/touchdesigner-tool';
 import { MakeItWork } from '@/pages/make-it-work';
@@ -56,6 +57,7 @@ function Router() {
         <Route path="/works/kern-reader" component={KernReader} />
         <Route path="/works/vacature-agent" component={VacatureAgent} />
         <Route path="/works/music-agent" component={MusicAgent} />
+        <Route path="/works/radio" component={Radio} />
         <Route path="/works/sleeves" component={Sleeves} />
         <Route path="/works/touchdesigner-tool" component={TouchDesignerTool} />
         <Route path="/works" component={Works} />

@@ -15,6 +15,16 @@ export type Work = {
 // Each work's carousel dot matches its cover accent; every work uses a unique colour.
 export const works: Work[] = [
   {
+    title: 'Radio Thanh — Online Radio',
+    accent: '#4FDB12',
+    cover: { file: 'radio-cover.svg', alt: 'White Radio Thanh cover with a black title and a small glossy neon green sphere' },
+    href: '/works/radio',
+    year: '2026',
+    kind: 'Web',
+    preview: 'radio/site-small.webp',
+    context: "With Linky, coming soon",
+  },
+  {
     title: 'TouchDesigner Tool — Visuals from a Photo',
     accent: '#19B5D8',
     cover: { file: 'touchdesigner-tool-cover.svg', alt: 'White TouchDesigner Tool cover with a black title and a small glossy cyan sphere' },

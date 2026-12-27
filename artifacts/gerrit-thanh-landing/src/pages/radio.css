@@ -1,0 +1,11 @@
+/* The whole radio large, two details stacked beside it. The large picture sets the height. */
+main.ed .ed-gallery.radio-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+main.ed .radio-shots .ed-primary { grid-column: span 2; grid-row: span 2; }
+main.ed .radio-shots .ed-stage { flex: 1; aspect-ratio: auto; }
+main.ed .radio-shots .ed-primary .ed-stage { flex: none; aspect-ratio: 16 / 9; }
+main.ed .radio-shots .ed-stage img { object-fit: cover; }
+@media (max-width: 1000px) {
+  main.ed .ed-gallery.radio-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main.ed .radio-shots .ed-primary { grid-row: auto; }
+  main.ed .radio-shots .ed-stage { flex: none; aspect-ratio: 2 / 1; }
+}
