@@ -87,29 +87,28 @@ export const TouchDesignerTool: FC = () => {
           <h2>The idea</h2>
           <p>
             TouchDesigner is hard to get into. You see beautiful visuals in tutorials and reels,
-            open the program and end up staring at an empty grid. With my tool you load a photo,
-            move a few sliders and something happens right away. You play first, and learn how it
-            works along the way.
+            open the program and find an empty grid. My tool gives you a starting point: load a
+            photo, move a few sliders and the image comes to life. You can play first and learn
+            how it works along the way.
           </p>
         </article>
 
         <section className="ed-col" aria-label="Where it's going">
           <h3>Where it's going</h3>
           <p>
-            I want you to be able to make the visuals for a whole DJ mix. You upload your own
-            videos, turn them into visuals and keep tweaking until it looks the way you want.
-            Later on it might become a web tool, so beginners can start without having to open
-            TouchDesigner.
+            The goal is to create visuals for an entire DJ mix. You upload your own videos, turn
+            them into visuals and adjust every detail to your taste. Later, it may become a web
+            tool, so beginners can start without opening TouchDesigner.
           </p>
         </section>
 
         <section className="ed-col" aria-label="Where it stands">
           <h3>Where it stands</h3>
           <p>
-            It's still messy. There are a lot of parameters and there is plenty of work left, but
-            I know where I want to take it. I already made{' '}
+            The tool is still in development. It has a lot of parameters, the structure is messy
+            and there is plenty of work left. I used it to make{' '}
             <Link className="ed-resume-link" href={pieceHref('arbo')}>ARBO</Link> and the{' '}
-            <Link className="ed-resume-link" href={pieceHref('red-flower')}>red flower</Link> with it.
+            <Link className="ed-resume-link" href={pieceHref('red-flower')}>red flower</Link>.
           </p>
         </section>
       </div>
