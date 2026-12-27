@@ -53,7 +53,7 @@ export const TouchDesignerTool: FC = () => {
 
   useEffect(() => {
     const previousTitle = document.title;
-    const description = 'A control panel for TouchDesigner that turns a photo into a moving 3D scene, made for people who find TouchDesigner hard to get into. Work in progress.';
+    const description = 'A TouchDesigner tool that makes it easy to create videos that move to music, for people who find TouchDesigner hard to get into. Work in progress.';
     const tags = [
       ['meta[name="description"]', description],
       ['meta[property="og:title"]', TITLE],
@@ -87,9 +87,9 @@ export const TouchDesignerTool: FC = () => {
           <h2>The idea</h2>
           <p>
             TouchDesigner is hard to get into. You see beautiful visuals in tutorials and reels,
-            open the program and find an empty grid. My tool gives you a starting point: load a
-            photo, move a few sliders and the image comes to life. You can play first and learn
-            how it works along the way.
+            open the program and find an empty grid. I want to make it easy to create videos that
+            move to music. You load a photo, add a track and play with the sliders until you like
+            what you see. You learn how it works along the way.
           </p>
         </article>
 
