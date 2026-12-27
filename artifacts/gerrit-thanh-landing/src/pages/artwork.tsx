@@ -159,6 +159,9 @@ const VIDEO_ARTWORK = new Set([...videoArtwork, video10, video11, video12, video
 // Videos that open in the viewer with (soft) sound and a volume control.
 const SOUND_ARTWORK = new Set([video10, video11, video12, video13]);
 
+// Pieces that another page can link to: /artwork#arbo opens the viewer on that piece.
+const LINKED_ARTWORK: Record<string, string> = { '#arbo': video12, '#red-flower': video13 };
+
 const CHUNK_SIZE = 10;
 const chunks: string[][] = [];
 for (let i = 0; i < allArtwork.length; i += CHUNK_SIZE) {
@@ -331,7 +334,10 @@ const ArtworkVideoPlayer: FC<{ src: string; index: number; hasSound: boolean }> 
 export const Artwork: FC = () => {
   const galleryRef = useRef<HTMLDivElement>(null);
   useFitLastSection(galleryRef);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(() => {
+    const linked = allArtwork.indexOf(LINKED_ARTWORK[window.location.hash]);
+    return linked < 0 ? null : linked;
+  });
 
   // Gallery videos only play while they are on screen, and all pause while the viewer is open.
   // Otherwise up to 13 videos keep decoding behind the blurred viewer and the opened video stutters.

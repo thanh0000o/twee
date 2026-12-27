@@ -15,6 +15,16 @@ export type Work = {
 // Each work's carousel dot matches its cover accent; every work uses a unique colour.
 export const works: Work[] = [
   {
+    title: 'TouchDesigner Tool — Visuals from a Photo',
+    accent: '#19B5D8',
+    cover: { file: 'touchdesigner-tool-cover.svg', alt: 'White TouchDesigner Tool cover with a black title and a small glossy cyan sphere' },
+    href: '/works/touchdesigner-tool',
+    year: '2026',
+    kind: 'Visual',
+    preview: 'touchdesigner-tool/arbo.webp',
+    context: "Personal project, in progress",
+  },
+  {
     title: 'Sleeves — Vinted and Discogs Tool',
     accent: '#E84393',
     cover: { file: 'sleeves-cover.svg', alt: 'White Sleeves cover with a black title and a small glossy pink sphere' },
