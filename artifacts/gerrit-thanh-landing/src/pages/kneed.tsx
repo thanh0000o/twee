@@ -120,10 +120,11 @@ export const Kneed: FC = () => {
           <h2>What it is</h2>
           <p>
             Kneed is a drawing tool in your browser, for 2D and 3D. Draw a line and it's a real shape
-            right away, in fur, clay, chrome or whatever you feel like.
+            right away. There are 173 brushes, from fur and clay to chrome and donuts, and you can also
+            start from a word or your own photo.
           </p>
           <div className="ed-links">
-            <a href="https://thanh0000o.github.io/drawtool/dist/kneed.html" target="_blank" rel="noopener noreferrer">{'{open Kneed}'}</a>
+            <a href="https://thanh0000o.github.io/drawtool/dist/kneed.html?v=3" target="_blank" rel="noopener noreferrer">{'{open Kneed}'}</a>
             <a href="https://github.com/thanh0000o/drawtool" target="_blank" rel="noopener noreferrer">{'{view on GitHub}'}</a>
           </div>
         </article>
