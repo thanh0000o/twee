@@ -15,10 +15,10 @@ const pictures = [
     alt: 'The Kneed editor with its own logo: a K with clouds, a knitted N, a furry E, an E of building blocks and a gold balloon D',
   },
   {
-    file: 'kneed/sculptures.webp',
-    previewFile: 'kneed/sculptures-small.webp',
-    caption: 'Sculptures',
-    alt: 'Twelve sculptures in one studio: a green lacquered head with closed eyes and orange tubes for hair, a pale stone arch, liquid chrome, a pink flower, black iron with thorns, a wavy checkerboard, a yellow star and glossy black balls',
+    file: 'kneed/bouquet.webp',
+    previewFile: 'kneed/bouquet-small.webp',
+    caption: 'Bouquet',
+    alt: 'A blue KNEED vase with impossible flowers in hard sunlight: a red lacquered lily, an eye with porcelain petals, a chrome ball of spikes and a cream branch with thorns, against a pink wall with a painted yellow sun',
   },
   {
     file: 'kneed/trumpets.webp',
