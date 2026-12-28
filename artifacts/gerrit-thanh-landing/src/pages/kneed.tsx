@@ -149,8 +149,9 @@ export const Kneed: FC = () => {
         <section className="ed-col" aria-label="Where it stands">
           <h3>Where it stands</h3>
           <p>
-            This is the first part and I keep adding to it. You can already use it on a computer. I come
-            up with it and test it, Claude helps me build it. The brands here are made up.
+            This is the first part, and most of my work so far went into 3D. A bigger 2D part is coming,
+            for better logos and more. You can already use it on a computer. I come up with it and test
+            it, Claude helps me build it. The brands here are made up.
           </p>
         </section>
       </div>
