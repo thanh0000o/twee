@@ -15,10 +15,10 @@ const pictures = [
     alt: 'The Kneed editor with its own logo: a K with clouds, a knitted N, a furry E, an E of building blocks and a gold balloon D',
   },
   {
-    file: 'kneed/wild-bouquet.webp',
-    previewFile: 'kneed/wild-bouquet-small.webp',
-    caption: 'Wild bouquet',
-    alt: "A blue vase with a big red mouth, its teeth spell KNEED and one of them is gold. Around it: flowers with eyes, a hand with long nails, a striped snake, a bee and a melting shelf",
+    file: 'kneed/sculptures.webp',
+    previewFile: 'kneed/sculptures-small.webp',
+    caption: 'Sculptures',
+    alt: 'Twelve sculptures in a light blue studio: a green lacquered head with closed eyes and orange tubes for hair, a pale stone arch, a shape with four yellow lacquered arms, a pink flower, black iron with thorns, a wavy checkerboard, an ochre star and glossy black balls',
   },
   {
     file: 'kneed/trumpets.webp',
@@ -44,18 +44,6 @@ const pictures = [
     alt: 'A floating island with a small house, trees and a pond, and a UFO taking a sheep',
   },
   {
-    file: 'kneed/slurp.webp',
-    previewFile: 'kneed/slurp-small.webp',
-    caption: 'Noodle bar',
-    alt: 'The word SLURP written in noodles, with an egg, fish cake and red chopsticks lifting the last strands',
-  },
-  {
-    file: 'kneed/bloom.webp',
-    previewFile: 'kneed/bloom-small.webp',
-    caption: 'Plant shop',
-    alt: 'The word BLOOM made of a bush, a cactus, two flowers and a caterpillar',
-  },
-  {
     file: 'kneed/yolk.webp',
     previewFile: 'kneed/yolk-small.webp',
     caption: 'Breakfast place',
@@ -66,6 +54,18 @@ const pictures = [
     previewFile: 'kneed/fang-small.webp',
     caption: 'Band',
     alt: 'The word FANG in sharp liquid chrome, with an eye in the A and a G that bites and sticks its tongue out',
+  },
+  {
+    file: 'kneed/slurp.webp',
+    previewFile: 'kneed/slurp-small.webp',
+    caption: 'Noodle bar',
+    alt: 'The word SLURP written in noodles, with an egg, fish cake and red chopsticks lifting the last strands',
+  },
+  {
+    file: 'kneed/bloom.webp',
+    previewFile: 'kneed/bloom-small.webp',
+    caption: 'Plant shop',
+    alt: 'The word BLOOM made of a bush, a cactus, two flowers and a caterpillar',
   },
   {
     file: 'kneed/sour.webp',
