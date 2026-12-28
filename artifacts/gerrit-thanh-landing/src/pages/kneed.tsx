@@ -15,10 +15,10 @@ const pictures = [
     alt: 'The Kneed editor with its own logo: a K with clouds, a knitted N, a furry E, an E of building blocks and a gold balloon D',
   },
   {
-    file: 'kneed/bouquet.webp',
-    previewFile: 'kneed/bouquet-small.webp',
-    caption: 'Bouquet',
-    alt: 'A blue KNEED vase with impossible flowers in hard sunlight: a red lacquered lily, an eye with porcelain petals, a chrome ball of spikes and a cream branch with thorns, against a pink wall with a painted yellow sun',
+    file: 'kneed/wild-bouquet.webp',
+    previewFile: 'kneed/wild-bouquet-small.webp',
+    caption: 'Wild bouquet',
+    alt: "A blue vase with a big red mouth, its teeth spell KNEED and one of them is gold. Around it: flowers with eyes, a hand with long nails, a striped snake, a bee and a melting shelf",
   },
   {
     file: 'kneed/trumpets.webp',
