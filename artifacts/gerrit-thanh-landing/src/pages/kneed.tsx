@@ -15,6 +15,12 @@ const pictures = [
     alt: 'The Kneed editor with its own logo: a K with clouds, a knitted N, a furry E, an E of building blocks and a gold balloon D',
   },
   {
+    file: 'kneed/sculptures.webp',
+    previewFile: 'kneed/sculptures-small.webp',
+    caption: 'Sculptures',
+    alt: 'Twelve sculptures in one studio: a green lacquered head with closed eyes and orange tubes for hair, a pale stone arch, liquid chrome, a pink flower, black iron with thorns, a wavy checkerboard, a yellow star and glossy black balls',
+  },
+  {
     file: 'kneed/trumpets.webp',
     previewFile: 'kneed/trumpets-small.webp',
     caption: 'Gold teeth',
@@ -30,6 +36,12 @@ const pictures = [
     file: 'kneed/outline.webp',
     caption: 'Outline and glow',
     alt: 'A blue monster with big feet and red eyes, with a white outline and glow on a red background',
+  },
+  {
+    file: 'kneed/island.webp',
+    previewFile: 'kneed/island-small.webp',
+    caption: 'Scene',
+    alt: 'A floating island with a small house, trees and a pond, and a UFO taking a sheep',
   },
   {
     file: 'kneed/slurp.webp',
@@ -54,12 +66,6 @@ const pictures = [
     previewFile: 'kneed/fang-small.webp',
     caption: 'Band',
     alt: 'The word FANG in sharp liquid chrome, with an eye in the A and a G that bites and sticks its tongue out',
-  },
-  {
-    file: 'kneed/island.webp',
-    previewFile: 'kneed/island-small.webp',
-    caption: 'Scene',
-    alt: 'A floating island with a small house, trees and a pond, and a UFO taking a sheep',
   },
   {
     file: 'kneed/sour.webp',
@@ -152,7 +158,7 @@ export const Kneed: FC = () => {
       <div className="ed-fit-zone">
         <section className="ed-gallery kneed-shots" aria-label="Pictures of Kneed">
           {pictures.map((picture, index) => (
-            <EditorialFigure key={picture.file} {...picture} primary={index === 0} eager={index === 0} />
+            <EditorialFigure key={picture.file} {...picture} primary={index < 2} eager={index < 2} />
           ))}
         </section>
       </div>

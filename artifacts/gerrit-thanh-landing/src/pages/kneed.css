@@ -1,31 +1,33 @@
-/* The editor large with six pieces beside it, and four wider ones below. */
+/* Two large pictures with four squares beside them, and six wider ones below. */
 main.ed .ed-gallery.kneed-shots { --ed-cap: calc(8px + 1.4 * var(--ed-fs)); grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; }
 main.ed .kneed-shots .ed-fig { grid-column: span 2; }
-main.ed .kneed-shots .ed-fig:nth-child(n + 8) { grid-column: span 3; }
+main.ed .kneed-shots .ed-fig:nth-child(-n + 6) { grid-column: span 3; }
 main.ed .kneed-shots .ed-fig.ed-primary { grid-column: 1 / -1; }
-main.ed .kneed-shots .ed-primary .ed-stage { aspect-ratio: 2400 / 1446; }
+main.ed .kneed-shots .ed-primary .ed-stage { aspect-ratio: 2400 / 1684; }
 main.ed .kneed-shots .ed-fig figcaption { margin-top: 8px; min-height: 0; }
-main.ed .kneed-shots .ed-fig:nth-child(-n + 4):not(.ed-primary) .ed-stage { aspect-ratio: 1; background: #fff; }
-main.ed .kneed-shots .ed-fig:nth-child(4) .ed-stage img { object-fit: cover; }
+main.ed .kneed-shots .ed-fig:nth-child(-n + 6):not(.ed-primary) .ed-stage { aspect-ratio: 1; background: #fff; }
+main.ed .kneed-shots .ed-fig:is(:nth-child(2), :nth-child(5), :nth-child(6)) .ed-stage img { object-fit: cover; }
 
 @media (max-width: 600px) {
   main.ed .kneed-shots .ed-fig { grid-column: span 3; }
-  main.ed .kneed-shots .ed-fig:nth-child(4),
-  main.ed .kneed-shots .ed-fig:last-child { grid-column: 1 / -1; }
 }
 
-/* Everything fits on one screen: --c is the width of a small picture, from the room under the
-   text. The rows are a square, a picture of 1.444 wide and one that is half again as wide. */
+/* Everything fits on one screen: --c is the width of a square, from the room under the text.
+   A large picture is three squares wide and two high, a small one below is a sixth of the row. */
 @media (min-width: 1001px) {
   main.ed.ed-fit .ed-fit-zone > .kneed-shots {
-    --c: max(96px, min(calc((100cqw - 5 * var(--ed-gap)) / 6), calc((100cqh - 3 * var(--ed-cap) - 2.35 * var(--ed-gap)) / 2.732)));
-    grid-template-columns: repeat(12, calc((var(--c) - var(--ed-gap)) / 2));
+    --c: max(96px, min(calc((100cqw - 7 * var(--ed-gap)) / 8), calc((100cqh - 3 * var(--ed-cap) - 2.24 * var(--ed-gap)) / 2.925)));
+    grid-template-columns: repeat(24, calc((var(--c) - 2 * var(--ed-gap)) / 3));
     gap: var(--ed-gap);
     width: fit-content;
     max-width: none;
     margin: 0 auto;
   }
-  main.ed.ed-fit .kneed-shots .ed-fig.ed-primary { grid-column: span 6; grid-row: span 2; }
-  main.ed.ed-fit .kneed-shots .ed-primary .ed-stage { aspect-ratio: auto; height: calc(1.6925 * var(--c) + var(--ed-cap) + var(--ed-gap)); }
-  main.ed.ed-fit .kneed-shots .ed-primary .ed-stage img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  main.ed.ed-fit .kneed-shots .ed-fig { grid-column: span 4; }
+  main.ed.ed-fit .kneed-shots .ed-fig figcaption { white-space: nowrap; }
+  main.ed.ed-fit .kneed-shots .ed-fig:nth-child(-n + 6) { grid-column: span 3; }
+  main.ed.ed-fit .kneed-shots .ed-fig.ed-primary { grid-column: span 9; grid-row: span 2; }
+  main.ed.ed-fit .kneed-shots .ed-primary .ed-stage { aspect-ratio: auto; height: calc(2 * var(--c) + var(--ed-cap) + var(--ed-gap)); }
+  main.ed.ed-fit .kneed-shots .ed-primary .ed-stage img { width: 100%; height: 100%; object-fit: cover; }
+  main.ed.ed-fit .kneed-shots .ed-fig:first-child .ed-stage img { object-position: top; }
 }
